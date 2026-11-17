@@ -1,0 +1,337 @@
+/* ============================================================
+   YOU CAN SCROLL — Monochrome Kinetic Typography Component
+   Theme: Pure White, Black, Charcoal & Silver Gradients
+   Zero Overlap | Perfect Baseline | Kinetic Scrolling Word Reel
+   ============================================================ */
+
+:root {
+  --ycs-item-height: 22vh;
+}
+
+/* Main Section: Dark Developer Grid Background */
+.you-can-scroll-section {
+  position: relative;
+  width: 100%;
+  background-color: #030303;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center center;
+  color: #ffffff;
+  overflow: visible !important; /* CRITICAL: Enables position: sticky to stick to viewport */
+  padding: 4vh 0 0 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+  z-index: 10;
+}
+
+.ycs-main {
+  position: relative;
+  width: 100%;
+  overflow: visible !important;
+}
+
+.ycs-content {
+  position: relative;
+  width: 100%;
+  overflow: visible !important;
+}
+
+/* Brand lockup: mark + With Speak — exits upward when "You can" takes over */
+.ycs-header {
+  position: sticky !important;
+  top: calc(50vh - 18vh) !important;
+  height: auto !important;
+  margin-top: calc(50vh - 18vh) !important;
+  margin-bottom: -5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  will-change: opacity, transform;
+}
+
+.ycs-header-lockup {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(0.75rem, 1.6vw, 1.35rem) !important;
+  text-align: center !important;
+}
+
+.ycs-header-mark {
+  display: block !important;
+  width: clamp(3.5rem, 5.5vw, 5rem) !important;
+  height: auto !important;
+  object-fit: contain !important;
+  flex: none !important;
+  margin: 0 auto !important;
+}
+
+.ycs-header-title {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  gap: 0.42em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.ycs-with,
+.ycs-speak {
+  font-family: "Garet Heavy", "Garet", Arial, sans-serif !important;
+  font-size: clamp(3.2rem, 7.5vw, 7.5rem) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+
+.ycs-with {
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: #c3c3c2 !important;
+}
+
+.ycs-speak {
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: #ffffff !important;
+}
+
+.ycs-header::after {
+  content: "";
+  width: clamp(3.5rem, 8vw, 5.5rem);
+  height: 1px;
+  background: #ffffff;
+  opacity: 0.7;
+}
+
+.ycs-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 25vh;
+  background: linear-gradient(to bottom, #030303 0%, rgba(3, 3, 3, 0) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ycs-content::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 25vh;
+  background: linear-gradient(to top, #030303 0%, rgba(3, 3, 3, 0) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ============================================================
+   STICKY ROW: Two-Column Split (50% / 50%)
+   Left Column: Fixed Sticky "you can"
+   Right Column: Vertically Scrolling Kinetic Word Reel
+   Guarantees: Zero Overlap, Zero Wrapping, Pixel-Perfect Baseline
+   ============================================================ */
+.ycs-sticky-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+/* The Fixed "Youcan" Prefix — Anchored on Left Half */
+.ycs-prefix {
+  position: sticky !important;
+  top: calc(50vh - 11vh) !important;
+  margin: calc(50vh - 11vh) 0 0 0 !important;
+  height: 22vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  transform: none !important;
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  max-width: 50% !important;
+  padding: 0 0.25em 0 0 !important;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: clamp(3.2rem, 7.5vw, 7.5rem) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.04em !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+  z-index: 5 !important;
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #ffffff 40%, #e2e8f0 75%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.95)) !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* The Scrolling List of Words — Anchored on Right Half */
+.ycs-list {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  max-width: 50% !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: calc(50vh - 11vh) 0 calc(50vh - 11vh) 0.25em !important;
+  display: flex !important;
+  flex-direction: column !important;
+  z-index: 2 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+/* Kinetic Words in the Reel — Pure Monochrome & Silver Gradient */
+.ycs-list li {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 22vh !important;
+  display: flex !important;
+  align-items: center !important;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: clamp(3.2rem, 7.5vw, 7.5rem) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.04em !important;
+  white-space: nowrap !important;
+  color: #c3c3c2;
+  background: none;
+  -webkit-text-fill-color: #c3c3c2;
+  opacity: 0.28;
+  filter: none;
+  transform-origin: left center;
+  transition: opacity 0.4s ease, color 0.4s ease, transform 0.4s ease;
+  will-change: opacity, transform;
+  overflow: visible !important;
+}
+
+/* Active: clear like "With Speak" — readable white, no neon glow */
+.ycs-list li.is-active,
+.ycs-list li[data-active="true"] {
+  opacity: 0.92 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* Outro "fin." */
+.ycs-fin-wrap {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
+.ycs-fin {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: clamp(4.5rem, 11vw, 10.5rem) !important;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0;
+  background: linear-gradient(180deg, #ffffff 30%, #94a3b8 70%, #334155 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.ycs-footer {
+  display: none !important;
+}
+
+/* Responsive Scaling */
+@media (max-width: 991px) {
+  .ycs-header {
+    top: calc(50vh - 20vh) !important;
+    margin-top: calc(50vh - 20vh) !important;
+  }
+  .ycs-speak,
+  .ycs-with {
+    font-size: clamp(2.4rem, 7.2vw, 4.8rem) !important;
+  }
+  .ycs-header-mark {
+    width: clamp(3.2rem, 6vw, 4.5rem) !important;
+  }
+  .ycs-prefix,
+  .ycs-list li {
+    font-size: clamp(2.4rem, 7.2vw, 4.8rem) !important;
+    height: 18vh !important;
+  }
+  .ycs-prefix {
+    top: calc(50vh - 9vh) !important;
+    margin-top: calc(50vh - 9vh) !important;
+  }
+  .ycs-list {
+    padding-top: calc(50vh - 9vh) !important;
+    padding-bottom: calc(50vh - 9vh) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .ycs-header {
+    top: calc(50vh - 18vh) !important;
+    margin-top: calc(50vh - 18vh) !important;
+    margin-bottom: -2.1rem !important;
+  }
+  .ycs-speak,
+  .ycs-with {
+    font-size: clamp(1.8rem, 7.5vw, 2.8rem) !important;
+  }
+  .ycs-header-mark {
+    width: clamp(2.8rem, 12vw, 3.8rem) !important;
+  }
+  .ycs-header-lockup {
+    gap: 1.1rem !important;
+  }
+  .ycs-prefix,
+  .ycs-list li {
+    font-size: clamp(1.8rem, 7.5vw, 2.8rem) !important;
+    height: 16vh !important;
+  }
+  .ycs-prefix {
+    padding-right: 0.15em !important;
+    top: calc(50vh - 8vh) !important;
+    margin-top: calc(50vh - 8vh) !important;
+  }
+  .ycs-list {
+    padding: calc(50vh - 8vh) 0 calc(50vh - 8vh) 0.15em !important;
+  }
+}
+
+.tp-dfwv {
+  z-index: 99999 !important;
+}

@@ -1,0 +1,16 @@
+node_modules/
+.originkit/
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+scripts/*.png
+scripts/*.jpg
+
+
+.vercel
+.vercel-static
+
+
+.vercel

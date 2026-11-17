@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speak Events</title>
+  <meta name="description" content="Speak Events — workshops et gatherings professionnels à Marrakech.">
+  <link rel="icon" type="image/png" href="./images/favicon.png?v=3">
+  <link rel="stylesheet" href="./css/normalize.css">
+  <link rel="preload" href="./fonts/Garet-Heavy.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Geist-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/event-detail.css?v=12">
+</head>
+<body class="ed-page">
+
+  <header class="ed-nav">
+    <div class="ed-nav-inner">
+      <a class="ed-brand" href="./index.html" aria-label="Speak">
+        <img class="ed-brand-logo" src="./images/speak-icon.png?v=3" alt="" width="44" height="44" decoding="async">
+        <span class="ed-brand-copy">
+          <span class="ed-brand-name">Speak</span>
+          <span class="ed-brand-tag">EVENTS</span>
+        </span>
+      </a>
+
+      <nav class="ed-nav-links" aria-label="Sections">
+        <a href="#a-propos">À propos</a>
+        <a href="#programme">Programme</a>
+        <a href="#intervenant">Intervenant</a>
+        <a href="#inscription">Inscription</a>
+      </nav>
+
+      <div class="ed-nav-right">
+        <a class="ed-nav-back" href="./index.html#tedx-deck-section">Tous les events</a>
+        <a class="ed-nav-cta" href="#inscription" id="ed-nav-cta">S'inscrire</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="ed-hero" id="a-propos">
+    <div class="ed-hero-bg" aria-hidden="true">
+      <img id="ed-image" src="./images/formats/format-01-executive-coaching.jpg?v=1" alt="">
+      <div class="ed-hero-shade"></div>
+    </div>
+
+    <div class="ed-hero-content">
+      <div class="ed-hero-head">
+        <div class="ed-hero-title">
+          <p class="ed-kicker"><span id="ed-tag">Workshop exécutif</span> · <span id="ed-status-text">À venir</span></p>
+          <h1 id="ed-title">Project Management Augmented by AI</h1>
+        </div>
+        <p class="ed-lead" id="ed-lead">Gagnez en efficacité grâce à l'intelligence artificielle appliquée au pilotage de projet.</p>
+      </div>
+
+      <dl class="ed-facts">
+        <div>
+          <dt>Date</dt>
+          <dd id="ed-date">Samedi 12 déc. 2026</dd>
+        </div>
+        <div>
+          <dt>Lieu</dt>
+          <dd id="ed-place">Marrakech, Hôtel Selman</dd>
+        </div>
+        <div>
+          <dt>Horaires</dt>
+          <dd id="ed-time">09:00 – 17:00</dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd id="ed-format">Workshop (présentiel)</dd>
+        </div>
+      </dl>
+
+      <div class="ed-hero-actions">
+        <a class="ed-btn" href="#inscription" id="ed-hero-cta">Réserver ma place</a>
+        <p class="ed-note" id="ed-seats">Places limitées · confirmation sous 48h</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-promise" aria-label="Ce que vous emportez">
+    <div class="ed-promise-inner">
+      <p class="ed-promise-intro" id="ed-promise-intro">Une journée pour travailler l'anglais là où il compte — réunions, décisions, collaborations.</p>
+      <ul class="ed-promise-list" id="ed-values"></ul>
+    </div>
+  </section>
+
+  <main class="ed-main">
+    <div class="ed-wrap ed-layout">
+      <div class="ed-primary">
+        <section id="programme" class="ed-section">
+          <header class="ed-section-head">
+            <h2>Programme</h2>
+            <p>Le déroulé réel de la journée — sessions, pauses, pratique.</p>
+          </header>
+          <ol class="ed-agenda" id="ed-agenda"></ol>
+        </section>
+
+        <section id="intervenant" class="ed-section ed-speaker">
+          <header class="ed-section-head">
+            <h2>Intervenant</h2>
+          </header>
+          <div class="ed-speaker-row">
+            <img class="ed-speaker-photo" id="ed-speaker-img" src="./images/formats/format-01-executive-coaching.jpg?v=1" alt="" width="120" height="120">
+            <div>
+              <h3 id="ed-speaker-name">Yassine El Amrani</h3>
+              <p class="ed-speaker-role" id="ed-speaker-role">Project Management Expert &amp; AI Transformation Advisor</p>
+              <p class="ed-speaker-bio" id="ed-speaker-bio"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ed-aside">
+        <section class="ed-panel" id="informations">
+          <h2>Pour qui</h2>
+          <ul class="ed-audience" id="ed-audience"></ul>
+        </section>
+
+        <section class="ed-panel ed-panel--form" id="inscription">
+          <h2>Inscription</h2>
+          <p class="ed-panel-lead">Speak vous recontacte pour confirmer votre place.</p>
+          <p class="ed-past-note">Cet événement est terminé. Voir les prochaines dates.</p>
+
+          <form class="ed-form-fields" id="ed-form">
+            <input type="hidden" name="event" id="ed-form-event" value="">
+            <label class="ed-label">
+              <span>Nom et prénom</span>
+              <input id="ed-name" name="name" type="text" required autocomplete="name">
+            </label>
+            <label class="ed-label">
+              <span>Entreprise</span>
+              <input id="ed-company" name="company" type="text" autocomplete="organization">
+            </label>
+            <label class="ed-label">
+              <span>Email professionnel</span>
+              <input id="ed-email" name="email" type="email" required autocomplete="email">
+            </label>
+            <label class="ed-label">
+              <span>Téléphone</span>
+              <input id="ed-phone" name="phone" type="tel" autocomplete="tel">
+            </label>
+            <button class="ed-btn ed-btn--block" type="submit">S'inscrire</button>
+          </form>
+          <p class="ed-privacy">Données utilisées uniquement pour cette inscription.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ed-foot">
+    <div class="ed-wrap ed-foot-row">
+      <p><strong id="ed-foot-date">—</strong></p>
+      <p id="ed-foot-place">—</p>
+      <p id="ed-foot-time">—</p>
+      <p id="ed-foot-format">—</p>
+    </div>
+  </footer>
+
+  <script src="./js/speak-events-data.js"></script>
+  <script src="./js/speak-event-detail.js?v=4"></script>
+</body>
+</html>

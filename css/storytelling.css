@@ -1,0 +1,253 @@
+/* ============================================================
+   STORYTELLING SECTION — Pinned Editorial Showcase
+   - Pinned Section: Locks in place until text highlight completes
+   - Originkit Scroll Text Highlight Effect
+   - Sharp 9:16 Vertical Visual (ZERO border-radius)
+   ============================================================ */
+
+.storytelling-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #030303;
+  color: #ffffff;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.storytelling-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  box-sizing: border-box;
+}
+
+.storytelling-grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Left Column: Title & Scroll Text Highlight */
+.storytelling-content-col {
+  flex: 1 1 54%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+}
+
+.storytelling-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+  width: fit-content;
+}
+
+.storytelling-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px #ffffff;
+}
+
+.storytelling-title {
+  font-family: 'Garet', 'Garet Heavy', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(2.3rem, 4vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.75rem 0;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 40%, #e2e8f0 75%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Originkit Scroll Text Highlight Description */
+.storytelling-desc {
+  font-family: inherit;
+  font-size: clamp(0.96rem, 1.22vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.68;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.18);
+  margin: 0;
+}
+
+.storytelling-desc p {
+  margin: 0 0 1.2rem 0;
+  color: inherit;
+}
+
+.storytelling-desc p:last-child {
+  margin-bottom: 0;
+}
+
+.storytelling-desc .originkit-word {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.18);
+  will-change: color;
+  transition: color 0.15s ease;
+}
+
+/* Right Column: One 9:16 Vertical Image — ZERO BORDER RADIUS (SHARP) */
+.storytelling-media-col {
+  flex: 0 0 42%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.storytelling-credit {
+  width: 100%;
+  text-align: left;
+  padding: 0 0.15rem;
+}
+
+.storytelling-credit-name {
+  margin: 0;
+  font-family: "Garet", "Garet Heavy", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.storytelling-credit-role {
+  margin: 0.2rem 0 0;
+  font-family: Geist, Montserrat, Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c3c3c2;
+}
+
+.storytelling-media-frame {
+  position: relative;
+  width: 100%;
+  max-height: 68vh;
+  aspect-ratio: 9 / 16 !important; /* Exact 9*16 vertical portrait ratio */
+  border-radius: 0 !important; /* ZERO RADIUS — Sharp architectural edges */
+  overflow: hidden;
+  background-color: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 30px 70px -15px rgba(0, 0, 0, 0.95),
+    0 0 40px rgba(255, 255, 255, 0.04);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.storytelling-media-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 35px 80px -15px rgba(0, 0, 0, 0.95),
+    0 0 55px rgba(255, 255, 255, 0.07);
+}
+
+.storytelling-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  border-radius: 0 !important;
+}
+
+.storytelling-media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0 !important; /* ZERO RADIUS */
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile & Tablet — image first, no sticky pin */
+@media (max-width: 991px) {
+  .storytelling-section {
+    height: auto !important;
+    min-height: 0;
+    padding: 6rem 0;
+    position: relative !important;
+  }
+
+  .storytelling-section.pin-spacer,
+  .pin-spacer:has(.storytelling-section) {
+    height: auto !important;
+  }
+  .storytelling-grid {
+    flex-direction: column;
+    gap: 2.5rem;
+    text-align: center;
+    align-items: center;
+  }
+  .storytelling-content-col {
+    order: 2;
+    max-width: 100%;
+    align-items: center;
+  }
+  .storytelling-media-col {
+    order: 1;
+    max-width: min(72vw, 320px);
+    width: 100%;
+  }
+
+  .storytelling-credit {
+    text-align: center;
+  }
+  .storytelling-image {
+    object-position: center 12%;
+  }
+}
+
+@media (max-width: 640px) {
+  .storytelling-section {
+    padding: 4.5rem 0 3.5rem;
+  }
+  .storytelling-container {
+    padding: 0 1.25rem;
+  }
+  .storytelling-title {
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+  }
+  .storytelling-media-col {
+    max-width: min(78vw, 280px);
+  }
+  .storytelling-media-frame {
+    max-height: 58vh;
+    border-radius: 0 !important;
+  }
+  .storytelling-image {
+    object-position: center 10%;
+  }
+}

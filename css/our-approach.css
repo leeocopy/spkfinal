@@ -1,0 +1,252 @@
+/* Our Approach — GSAP Scroll Kinetic Pyramid */
+/* Our Approach — GSAP Scroll Kinetic Pyramid with Quote Block */
+
+/* Reserve height before React mounts — prevents Lenis/ST jump */
+#approach,
+[data-our-approach] {
+  display: block;
+  min-height: 38rem;
+  min-height: 44rem;
+  background: #0f0f0f;
+  scroll-margin-top: 6.75rem;
+}
+
+@media (min-width: 1024px) {
+  [data-our-approach] {
+    min-height: 46rem;
+    min-height: 52rem;
+  }
+}
+
+.oa-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 72vh;
+  min-height: 80vh;
+  padding: 0 0 6.5rem;
+  background: #030303;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  overflow: hidden;
+  position: relative;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.oa-section-head {
+  width: 100%;
+  margin: 0;
+  padding: clamp(2.5rem, 5vh, 4rem) clamp(1.25rem, 5vw, 4rem) clamp(1.25rem, 2.5vh, 2rem);
+  box-sizing: border-box;
+  background: #030303;
+  color: #ffffff;
+}
+
+.oa-section-eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: "Garet", "DM Sans", sans-serif;
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.oa-section-title {
+  margin: 0;
+  font-family: "Garet Heavy", "DM Sans", sans-serif;
+  font-size: clamp(1.85rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  color: #ffffff;
+}
+
+.oa-section-title::after {
+  content: "";
+  display: block;
+  width: clamp(2.6rem, 5vw, 3.75rem);
+  height: 2px;
+  margin-top: 0.85rem;
+  background: #ffffff;
+}
+
+.oa-inner {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 68rem;
+  padding: 2rem 1.5rem 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Centered Logo & Quote Block */
+.oa-text-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 3.75rem;
+}
+
+.oa-portrait {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.oa-portrait--logo {
+  width: clamp(140px, 18vw, 210px);
+  height: clamp(140px, 18vw, 210px);
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oa-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oa-portrait-img--logo {
+  object-fit: contain;
+  object-position: center;
+}
+
+.oa-quote {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.oa-quote-mark {
+  display: block;
+  color: #666;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.8rem;
+  line-height: 0.7;
+  margin: 0 auto 0.6rem;
+  text-align: center;
+}
+
+.oa-quote-text {
+  margin: 0 auto;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+  line-height: 1.64;
+  text-align: center;
+  letter-spacing: -0.005em;
+}
+
+.oa-attr {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.oa-attr p {
+  margin: 0;
+  text-align: center;
+}
+
+.oa-attr p:first-child {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+
+.oa-attr p:last-child {
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.025em;
+  color: #888;
+}
+
+/* Pyramid with GSAP Scroll Animation */
+.oa-pyramid-wrap {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.oa-pyramid-svg {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  aspect-ratio: 100 / 95;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 24px 54px rgba(0, 0, 0, 0.7));
+}
+
+.oa-tier-group {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform, opacity;
+}
+
+.oa-pyramid-tier {
+  transition: stroke-width 0.25s ease, stroke-opacity 0.25s ease, filter 0.25s ease;
+}
+
+.oa-tier-group:hover .oa-pyramid-tier {
+  filter: brightness(1.22);
+}
+
+.oa-tier-group:focus {
+  outline: none;
+}
+
+.oa-tier-group:focus-visible .oa-pyramid-tier {
+  stroke: #ffffff;
+  stroke-opacity: 1;
+  stroke-width: 0.75;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 639px) {
+  .oa-section {
+    min-height: 60vh;
+    min-height: 65vh;
+    padding: 3.5rem 1rem 4.5rem;
+  }
+
+  .oa-text-block {
+    margin-bottom: 2.75rem;
+  }
+
+  .oa-portrait--logo {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 0.75rem;
+  }
+
+  .oa-quote-text {
+    font-size: 1.04rem;
+    line-height: 1.56;
+    padding: 0 0.25rem;
+  }
+
+  .oa-attr {
+    margin-top: 1.25rem;
+  }
+
+  .oa-pyramid-wrap {
+    max-width: min(440px, 94vw);
+  }
+}

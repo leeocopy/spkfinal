@@ -1,0 +1,235 @@
+/* Flex centering on .hero breaks sticky scroll portals — force block flow. */
+.hero:has(.glyph-hero) {
+  display: block;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.glyph-hero {
+  position: relative;
+  width: 100%;
+  /* Dark base so the exit never flashes a white void under the portal. */
+  background: #1c1c1b;
+  /* IMPORTANT: never transform/filter/isolation here — Safari kills sticky descendants */
+  overflow: visible;
+  z-index: 2;
+}
+
+/* Prefer dynamic viewport units once --gp-height is unset / first paint */
+.speak-glyph-portal > [data-gp-viewport] {
+  height: 100dvh !important;
+}
+
+/*
+  Safari iOS: sticky portal breaks if ANY ancestor has transform / isolation / overflow≠visible.
+  Keep animation, but neutralize those containing-block killers.
+*/
+html.speak-ios .glyph-hero,
+html.speak-ios .glyph-hero [data-glyph-hero],
+html.speak-ios .speak-glyph-portal {
+  transform: none !important;
+  -webkit-transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+  isolation: auto !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+
+html.speak-ios .speak-glyph-portal [data-gp-pin] {
+  /* sticky element itself may clip; ancestors must stay overflow:visible */
+  overflow: hidden !important;
+  isolation: auto !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* iOS GSAP pin mode — disable CSS sticky + tall margin (ST pinSpacing owns travel) */
+html.speak-ios .speak-glyph-portal[data-gp-ios-pin="true"][data-gp-motion="on"] [data-gp-pin] {
+  position: relative !important;
+  top: auto !important;
+}
+
+html.speak-ios .speak-glyph-portal[data-gp-ios-pin="true"][data-gp-motion="on"] [data-gp-content] {
+  margin-top: 0 !important;
+}
+
+.glyph-hero [data-glyph-hero] {
+  position: relative;
+  width: 100%;
+}
+
+/* Soft handoff into sticky-title — short fade, no extra empty band. */
+.glyph-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3.5rem;
+  background: linear-gradient(to bottom, rgba(28, 28, 27, 0), #1c1c1b);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.hero:has(.glyph-hero) > .sticky-title-wrapper {
+  margin-top: -1px;
+  padding-top: 0;
+  background-color: #1c1c1b;
+  background-image: linear-gradient(180deg, #1c1c1b 0%, #1c1c1b 18%, var(--light-bg) 91%);
+}
+
+.speak-glyph-portal {
+  font-family: "Garet", Arial, sans-serif;
+  font-weight: 500;
+}
+
+.speak-glyph-portal [data-gp-glyph],
+.speak-glyph-portal [data-gp-fallback] {
+  font-family: "Garet", Arial, sans-serif !important;
+  font-weight: 500 !important;
+}
+
+/* Hide portal chrome — keep only SPEAK + brand copy. */
+.speak-glyph-portal [data-gp-caption],
+.speak-glyph-portal [data-gp-hint],
+.speak-glyph-portal [data-gp-enter],
+.speak-glyph-portal [data-gp-touch-picker],
+.speak-glyph-portal [data-gp-choices] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.speak-glyph-portal [data-speak-eyebrow] {
+  position: absolute;
+  inset: auto 1.5rem calc(100% - var(--gp-word-top, 35%) + 2rem);
+  margin: 0;
+  text-align: center;
+  font-family: Geist, Montserrat, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #929291;
+}
+
+.speak-glyph-portal [data-speak-support] {
+  position: absolute;
+  inset: calc(var(--gp-word-bottom, 50%) + 1.6rem) 1.5rem auto;
+  margin: 0 auto;
+  max-width: 28rem;
+  text-align: center;
+  font-family: Geist, Montserrat, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.speak-glyph-portal [data-speak-scroll] {
+  position: absolute;
+  inset: auto 1.5rem 7%;
+  text-align: center;
+  font-family: Geist, Montserrat, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c3c3c2;
+}
+
+.speak-glyph-portal [data-gp-content]:has([data-speak-inside-empty]) {
+  min-height: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0 !important;
+  background: #1c1c1b;
+}
+
+@media (max-width: 700px) {
+  .speak-glyph-portal [data-speak-support] {
+    font-size: 14px;
+  }
+}
+
+@media (any-pointer: coarse) {
+  .speak-glyph-portal [data-speak-scroll] {
+    bottom: 14%;
+  }
+}
+
+/* ========== MOBILE STATIC HERO (no sticky portal) ========== */
+.speak-mobile-hero {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: max(5.5rem, calc(env(safe-area-inset-top) + 4.5rem)) 1.5rem
+    max(2.5rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #ffffff;
+  color: #000000;
+  overflow: hidden;
+}
+
+.speak-mobile-hero__eyebrow {
+  margin: 0 0 1.25rem;
+  font-family: Geist, Montserrat, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #929291;
+}
+
+.speak-mobile-hero__word {
+  margin: 0;
+  font-family: "Garet", Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(3.4rem, 18vw, 5.5rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: #000000;
+}
+
+.speak-mobile-hero__support {
+  margin: 1.35rem 0 0;
+  font-family: Geist, Montserrat, Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.speak-mobile-hero__scroll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(1.75rem, calc(env(safe-area-inset-bottom) + 1rem));
+  font-family: Geist, Montserrat, Arial, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c3c3c2;
+}
+
+.glyph-hero:has([data-hero-mode="static"]) {
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.glyph-hero:has([data-hero-mode="static"])::after {
+  display: none;
+}
