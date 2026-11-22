@@ -233,3 +233,96 @@ html.speak-ios .speak-glyph-portal[data-gp-ios-pin="true"][data-gp-motion="on"] 
 .glyph-hero:has([data-hero-mode="static"])::after {
   display: none;
 }
+
+/* ========== MOBILE GPU SCROLL-ZOOM HERO (60fps on iPhone & Safari) ========== */
+.speak-mobile-portal {
+  position: relative;
+  width: 100%;
+  height: 215svh;
+  background: #ffffff;
+  overflow: visible;
+}
+
+.speak-mobile-portal__pin {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #1c1c1b;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.speak-mobile-portal__front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.speak-mobile-portal__front .speak-mobile-hero__eyebrow {
+  position: absolute;
+  top: calc(50% - clamp(3.6rem, 13vw, 5.2rem));
+  left: 1.5rem;
+  right: 1.5rem;
+  margin: 0;
+}
+
+.speak-mobile-portal__front .speak-mobile-hero__support {
+  position: absolute;
+  top: calc(50% + clamp(2.6rem, 11vw, 4.4rem));
+  left: 1.5rem;
+  right: 1.5rem;
+  margin: 0;
+}
+
+.speak-mobile-portal__word {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  font-family: "Garet", Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(3.8rem, 20vw, 6.2rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: #1c1c1b;
+  /* Aim zoom into the solid stroke of 'e'/'p' for a portal-like dive */
+  transform-origin: 46% 52%;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.speak-mobile-portal__dark {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #1c1c1b;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speak-mobile-portal {
+    height: auto;
+  }
+  .speak-mobile-portal__pin {
+    position: relative;
+  }
+}

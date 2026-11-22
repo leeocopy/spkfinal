@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import GlyphPortal from "./ui/glyph-portal";
 
@@ -154,12 +155,98 @@ function isMobileViewport() {
 }
 
 function MobileHero() {
+  const wrapRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const wordRef = useRef<HTMLHeadingElement>(null);
+  const frontRef = useRef<HTMLDivElement>(null);
+  const darkRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const pin = pinRef.current;
+    const word = wordRef.current;
+    const front = frontRef.current;
+    const dark = darkRef.current;
+    if (!wrap || !pin || !word || !front || !dark) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    let raf = 0;
+    let isVisible = true;
+    let lastP = -1;
+
+    const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+    const paint = () => {
+      raf = 0;
+      const travel = Math.max(1, wrap.offsetHeight - pin.offsetHeight);
+      const top = wrap.getBoundingClientRect().top;
+      const p = clamp01(-top / travel);
+      if (Math.abs(p - lastP) < 0.0005) return;
+      lastP = p;
+
+      // Smooth cubic ease-in-out for the zoom through "Speak"
+      const t = clamp01(p / 0.85);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      // GPU-only exponential zoom (1x -> 26x) aimed into the dark ink of the word
+      const scale = Math.pow(26, eased);
+      const rot = -3.5 * Math.sin(t * Math.PI);
+      const shiftX = -4 * eased;
+      word.style.transform = `translate3d(${shiftX}%, 0, 0) scale3d(${scale.toFixed(3)}, ${scale.toFixed(3)}, 1) rotate(${rot.toFixed(2)}deg)`;
+
+      // Fade eyebrow, support & scroll cue out quickly at the start
+      const frontAlpha = 1 - clamp01(p / 0.24);
+      front.style.opacity = frontAlpha.toFixed(3);
+      front.style.transform = `translate3d(0, ${(-18 * (1 - frontAlpha)).toFixed(1)}px, 0)`;
+
+      // Seamless transition into #1c1c1b dark background in final 35% of zoom
+      const darkAlpha = clamp01((p - 0.52) / 0.34);
+      dark.style.opacity = darkAlpha.toFixed(3);
+    };
+
+    const schedule = () => {
+      if (!raf && isVisible) {
+        raf = requestAnimationFrame(paint);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) schedule();
+      },
+      { rootMargin: "100px 0px" }
+    );
+    io.observe(wrap);
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    paint();
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", schedule);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section className="speak-mobile-hero" data-hero-mode="static" aria-label="Speak">
-      <p className="speak-mobile-hero__eyebrow">English for the way business moves</p>
-      <h1 className="speak-mobile-hero__word">Speak</h1>
-      <p className="speak-mobile-hero__support">English Happens!</p>
-      <span className="speak-mobile-hero__scroll" aria-hidden="true">Enter ↓</span>
+    <section
+      ref={wrapRef}
+      className="speak-mobile-portal"
+      data-hero-mode="mobile-portal"
+      aria-label="Speak"
+    >
+      <div ref={pinRef} className="speak-mobile-portal__pin">
+        <div ref={frontRef} className="speak-mobile-portal__front">
+          <p className="speak-mobile-hero__eyebrow">English for the way business moves</p>
+          <p className="speak-mobile-hero__support">English Happens!</p>
+          <span className="speak-mobile-hero__scroll" aria-hidden="true">Enter ↓</span>
+        </div>
+        <h1 ref={wordRef} className="speak-mobile-portal__word">Speak</h1>
+        <div ref={darkRef} className="speak-mobile-portal__dark" aria-hidden="true" />
+      </div>
     </section>
   );
 }

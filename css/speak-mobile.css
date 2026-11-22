@@ -96,12 +96,12 @@ svg {
     margin: 0.35rem 0;
   }
 
-  /* Hero glyph — reserve space, kill horizontal overflow / sticky rubber-band */
+  /* Hero glyph — keep overflow:visible so native position:sticky works in iOS Safari */
   .glyph-hero,
   .glyph-hero [data-glyph-hero] {
     min-height: 100svh;
     max-width: 100%;
-    overflow-x: clip;
+    overflow: visible !important;
   }
 
   .speak-glyph-portal,
