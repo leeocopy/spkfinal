@@ -449,23 +449,33 @@
 
         mm.add("(max-width: 991px)", () => {
           rootEl.classList.add("is-mobile-formats");
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                isSectionActive = entry.isIntersecting && entry.intersectionRatio > 0.35;
-                if (isSectionActive) resetAutoplayTimer();
-                else stopAutoplay();
-              });
-            },
-            { threshold: [0.35, 0.55] }
-          );
-          io.observe(rootEl);
-          // Kick first paint without pinning
-          go(0, 1);
+          stopAutoplay();
+          if (currentTimeline) {
+            currentTimeline.progress(1).kill();
+            currentTimeline = null;
+          }
+          // Mobile: show all 5 cards in a native CSS sticky vertical scroll stack
+          slideEls.forEach((s, idx) => {
+            s.setAttribute("data-on", "");
+            s.removeAttribute("aria-hidden");
+            s.style.zIndex = String(idx + 1);
+            s.style.visibility = "visible";
+            s.style.opacity = "1";
+          });
           return () => {
-            io.disconnect();
-            stopAutoplay();
             rootEl.classList.remove("is-mobile-formats");
+            slideEls.forEach((s, idx) => {
+              s.style.zIndex = "";
+              s.style.visibility = "";
+              s.style.opacity = "";
+              if (idx === currentIndex) {
+                s.setAttribute("data-on", "");
+                s.removeAttribute("aria-hidden");
+              } else {
+                s.removeAttribute("data-on");
+                s.setAttribute("aria-hidden", "true");
+              }
+            });
             isSectionActive = false;
           };
         });

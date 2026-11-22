@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import GravityStars from "./ui/gravity-stars";
 
 function mount() {
+  const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 991px)").matches;
   document.querySelectorAll<HTMLElement>("[data-gravity-networking]").forEach((el) => {
     if (el.dataset.mounted === "true") return;
     el.dataset.mounted = "true";
@@ -9,12 +10,12 @@ function mount() {
       <GravityStars
         className="gs-fill"
         color="#C3C3C2"
-        connect
+        connect={!isMobile}
         connectDistance={120}
-        count={240}
+        count={isMobile ? 55 : 240}
         tint={0.35}
-        glow={4.8}
-        gravity={0.9}
+        glow={isMobile ? 3.2 : 4.8}
+        gravity={isMobile ? 0 : 0.9}
       >
         <div className="networking-panel">
           <span className="networking-eyebrow">Networking</span>

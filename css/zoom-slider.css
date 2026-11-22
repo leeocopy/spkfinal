@@ -172,14 +172,92 @@
 @media (max-width: 991px) {
   .zoom-slider-section,
   .zoom-slider-section.is-mobile-gallery {
-    height: 100svh;
-    min-height: 0;
-    max-height: 100svh;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 4.5rem 0 3.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
-  .zoom-slider-strip,
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-header {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 0 auto;
+    width: 92%;
+  }
+
   .zoom-slider-section.is-mobile-gallery .zoom-slider-strip {
-    touch-action: pan-y;
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 0.9rem;
+    padding: 0.25rem 1.25rem 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+    cursor: auto;
+  }
+
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-card[data-cloned="true"] {
+    display: none !important;
+  }
+
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-card {
+    position: relative !important;
+    flex: 0 0 76vw;
+    max-width: 320px;
+    scroll-snap-align: center;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1 !important;
+    will-change: auto;
+  }
+
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-image-wrap {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 3 / 4;
+    will-change: auto;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-image-wrap img {
+    will-change: auto;
+  }
+
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-text {
+    position: static;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 0.65rem 0 0;
+  }
+
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-nav-hint {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    justify-content: center;
+    margin-top: 0.25rem;
+  }
+
+  .zoom-slider-section.is-mobile-gallery .zoom-slider-nav-btn {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.12);
   }
 }
 

@@ -419,17 +419,39 @@
   white-space: nowrap;
 }
 
-/* Mobile formats root — free scroll height (no GSAP pin) */
+/* Mobile formats root — native CSS sticky card stack (no GSAP pin, smooth scroll) */
 .sps-root.is-mobile-formats {
-  height: auto;
-  min-height: 100svh;
-  overflow: hidden;
+  height: auto !important;
+  min-height: 0;
+  overflow: visible !important;
 }
 
-.sps-root.is-mobile-formats .sps-slides-container,
+.sps-root.is-mobile-formats .sps-slides-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto !important;
+  overflow: visible !important;
+}
+
 .sps-root.is-mobile-formats .sps-slide {
+  position: sticky;
+  top: 0;
+  inset: auto;
+  width: 100%;
   min-height: 100svh;
   height: 100svh;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.sps-root.is-mobile-formats .sps-img {
+  will-change: auto;
+}
+
+.sps-root.is-mobile-formats .sps-arrows {
+  display: none !important;
 }
 
 /* Responsive: Mobile & Tablet */

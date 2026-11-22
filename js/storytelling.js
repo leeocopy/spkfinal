@@ -120,10 +120,13 @@
       if (window.lenis && window.lenis.resize) window.lenis.resize();
     }, 300);
 
+    let lastInnerWidth = window.innerWidth;
     window.addEventListener("resize", () => {
+      if (window.innerWidth <= 991 && Math.abs(window.innerWidth - lastInnerWidth) < 8) return;
+      lastInnerWidth = window.innerWidth;
       ScrollTrigger.refresh();
       if (window.lenis && window.lenis.resize) window.lenis.resize();
-    });
+    }, { passive: true });
   }
 
   if (document.readyState === "loading") {

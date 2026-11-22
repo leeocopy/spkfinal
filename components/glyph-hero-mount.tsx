@@ -145,16 +145,37 @@ function setupIOSHeroPin(host: HTMLElement) {
   }, 80);
 }
 
+function isMobileViewport() {
+  try {
+    return window.matchMedia("(max-width: 991px)").matches;
+  } catch {
+    return false;
+  }
+}
+
+function MobileHero() {
+  return (
+    <section className="speak-mobile-hero" data-hero-mode="static" aria-label="Speak">
+      <p className="speak-mobile-hero__eyebrow">English for the way business moves</p>
+      <h1 className="speak-mobile-hero__word">Speak</h1>
+      <p className="speak-mobile-hero__support">English Happens!</p>
+      <span className="speak-mobile-hero__scroll" aria-hidden="true">Enter ↓</span>
+    </section>
+  );
+}
+
 function Hero() {
+  if (isMobileViewport() || isIOS()) {
+    return <MobileHero />;
+  }
   const fontFamily = resolveFont();
-  const ios = isIOS();
   return (
     <GlyphPortal
       word="Speak"
       focusChar="e"
       fontFamily={fontFamily}
       fontWeight={500}
-      scrollLength={ios ? IOS_SCROLL_LENGTH : 2.55}
+      scrollLength={2.55}
       interactive={false}
       annotations={false}
       enterLabel="Enter Speak"
@@ -178,22 +199,28 @@ function mount() {
   document.querySelectorAll<HTMLElement>("[data-glyph-hero]").forEach((el) => {
     if (el.dataset.mounted === "true") return;
     el.dataset.mounted = "true";
+    const lightMobile = isMobileViewport() || isIOS();
     const render = () => {
       createRoot(el).render(<Hero />);
+      if (lightMobile) {
+        // Mobile / iOS uses lightweight static hero — no GSAP pin, no SVG clipPath zoom storm
+        requestAnimationFrame(() => {
+          setTimeout(syncScrollSystems, 120);
+        });
+        return;
+      }
       requestAnimationFrame(() => {
         maybeResetToPortalStart();
-        setTimeout(syncScrollSystems, isIOS() ? 180 : 120);
-        if (isIOS()) {
-          setupIOSHeroPin(el);
-        } else {
-          setTimeout(() => {
-            syncScrollSystems();
-            maybeResetToPortalStart();
-          }, 600);
-        }
+        setTimeout(syncScrollSystems, 120);
+        setTimeout(() => {
+          syncScrollSystems();
+          maybeResetToPortalStart();
+        }, 600);
       });
     };
-    if (document.fonts?.ready) {
+    if (lightMobile) {
+      render();
+    } else if (document.fonts?.ready) {
       void document.fonts.ready.then(render, render);
     } else {
       render();

@@ -104,13 +104,29 @@
       lastX: 0,
       lastY: 0,
       velocity: 0,
+      isMobileMode: false,
+      isVisible: true,
     };
 
     function lerp(a, b, n) {
       return a + (b - a) * n;
     }
 
+    function stopRaf() {
+      if (state.raf) {
+        cancelAnimationFrame(state.raf);
+        state.raf = null;
+      }
+    }
+
+    function startRaf() {
+      if (!state.raf && !state.isMobileMode && state.isVisible) {
+        state.raf = requestAnimationFrame(tick);
+      }
+    }
+
     function positionCards(offset) {
+      if (state.isMobileMode) return;
       const loopWidth = originalCount * cardStep;
       const bottom = viewportHeight - bottomInset;
       const easingDistance = viewportWidth * 1.15;
@@ -165,6 +181,11 @@
     }
 
     function tick() {
+      if (state.isMobileMode || !state.isVisible) {
+        state.raf = null;
+        return;
+      }
+
       if (!state.isDragging && Math.abs(state.velocity) > MIN_MOMENTUM) {
         state.target += state.velocity;
         state.velocity *= MOMENTUM_FRICTION;
@@ -179,7 +200,30 @@
       state.raf = requestAnimationFrame(tick);
     }
 
-    // GSAP ScrollTrigger for pinned scroll scrub (both desktop and mobile)
+    function updateMobileCounter() {
+      if (!counterEl || !state.isMobileMode) return;
+      const firstCard = rawCards[0];
+      const step = firstCard ? firstCard.offsetWidth + 14 : strip.clientWidth * 0.78;
+      const idx = Math.max(0, Math.min(originalCount - 1, Math.round(strip.scrollLeft / Math.max(1, step))));
+      counterEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(originalCount).padStart(2, "0")}`;
+    }
+
+    strip.addEventListener("scroll", updateMobileCounter, { passive: true });
+
+    // Pause desktop RAF when off-screen
+    if ("IntersectionObserver" in window) {
+      const visObserver = new IntersectionObserver(
+        (entries) => {
+          state.isVisible = entries.some((e) => e.isIntersecting);
+          if (state.isVisible) startRaf();
+          else stopRaf();
+        },
+        { rootMargin: "200px 0px" }
+      );
+      visObserver.observe(section);
+    }
+
+    // GSAP ScrollTrigger for pinned scroll scrub (Desktop ONLY; Mobile uses native scroll-snap)
     let hasScrollTrigger = false;
     if (typeof ScrollTrigger !== "undefined" && typeof gsap !== "undefined") {
       hasScrollTrigger = true;
@@ -187,8 +231,11 @@
 
       const mm = gsap.matchMedia();
 
-      // Desktop & Large screens
+      // Desktop & Large screens (unchanged)
       mm.add("(min-width: 992px)", () => {
+        state.isMobileMode = false;
+        section.classList.remove("is-mobile-gallery");
+        startRaf();
         const totalSlideDistance = () => originalCount * cardStep * 1.5;
         const st = ScrollTrigger.create({
           trigger: section,
@@ -209,29 +256,26 @@
         return () => st.kill();
       });
 
-      // Mobile & Tablet: Pin and animate smoothly on scroll
+      // Mobile & Tablet: Native horizontal scroll-snap — ZERO pin, ZERO RAF, ZERO layout thrashing
       mm.add("(max-width: 991px)", () => {
+        state.isMobileMode = true;
+        stopRaf();
         section.classList.add("is-mobile-gallery");
-        const totalSlideDistance = () => originalCount * cardStep * 1.6;
-        const st = ScrollTrigger.create({
-          trigger: section,
-          start: "top top",
-          end: () => "+=" + Math.round(window.innerHeight * 2.2),
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.25,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (!state.isDragging) {
-              // Left → right as you scroll down
-              state.target = -self.progress * totalSlideDistance();
-            }
-          },
+        cards.forEach((c) => {
+          c.style.transform = "";
+          c.style.visibility = "";
+          c.style.opacity = "";
+          c.style.zIndex = "";
+          const wrap = c.querySelector(".zoom-slider-image-wrap");
+          if (wrap) {
+            wrap.style.width = "";
+            wrap.style.height = "";
+          }
         });
+        updateMobileCounter();
         return () => {
+          state.isMobileMode = false;
           section.classList.remove("is-mobile-gallery");
-          st.kill();
         };
       });
     }
@@ -241,6 +285,7 @@
       strip.addEventListener(
         "wheel",
         function (e) {
+          if (state.isMobileMode) return;
           const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
           // Invert so progress moves left → right
           state.target -= delta * 1.0;
@@ -249,8 +294,9 @@
       );
     }
 
-    // Drag / Touch handlers (Direct manipulation)
+    // Drag / Touch handlers (Desktop only — mobile uses native touch scroll-snap)
     function beginDrag(clientX, clientY) {
+      if (state.isMobileMode) return;
       state.isDragging = true;
       strip.classList.add("is-dragging");
       state.lastX = clientX;
@@ -259,7 +305,7 @@
     }
 
     function moveDrag(clientX, clientY) {
-      if (!state.isDragging) return;
+      if (state.isMobileMode || !state.isDragging) return;
       const deltaX = clientX - state.lastX;
       const deltaY = clientY - state.lastY;
 
@@ -274,6 +320,7 @@
     }
 
     function endDrag() {
+      if (!state.isDragging) return;
       state.isDragging = false;
       strip.classList.remove("is-dragging");
     }
@@ -287,14 +334,14 @@
     strip.addEventListener(
       "touchstart",
       (e) => {
-        if (e.touches.length > 0) beginDrag(e.touches[0].clientX, e.touches[0].clientY);
+        if (!state.isMobileMode && e.touches.length > 0) beginDrag(e.touches[0].clientX, e.touches[0].clientY);
       },
       { passive: true }
     );
     window.addEventListener(
       "touchmove",
       (e) => {
-        if (e.touches.length > 0) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        if (!state.isMobileMode && e.touches.length > 0) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
       },
       { passive: true }
     );
@@ -304,11 +351,21 @@
     // Prev / Next — aligned with left → right motion
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
+        if (state.isMobileMode) {
+          const step = rawCards[0] ? rawCards[0].offsetWidth + 14 : strip.clientWidth * 0.8;
+          strip.scrollBy({ left: -step, behavior: "smooth" });
+          return;
+        }
         state.target += cardStep * 0.9;
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener("click", () => {
+        if (state.isMobileMode) {
+          const step = rawCards[0] ? rawCards[0].offsetWidth + 14 : strip.clientWidth * 0.8;
+          strip.scrollBy({ left: step, behavior: "smooth" });
+          return;
+        }
         state.target -= cardStep * 0.9;
       });
     }
@@ -412,27 +469,39 @@
       imageWrap.addEventListener("mouseleave", onLeave);
     });
 
-    // Resize sync
-    function syncPageScroll() {
+    // Resize sync (ignore iOS URL-bar height-only resizes on mobile)
+    let lastWidth = window.innerWidth;
+    function syncPageScroll(force) {
+      const nextWidth = window.innerWidth;
+      if (!force && state.isMobileMode && Math.abs(nextWidth - lastWidth) < 8) {
+        return;
+      }
+      lastWidth = nextWidth;
       updateDimensions();
-      positionCards(state.current);
+      if (!state.isMobileMode) {
+        positionCards(state.current);
+      } else {
+        updateMobileCounter();
+      }
       if (typeof ScrollTrigger !== "undefined") {
         ScrollTrigger.refresh();
       }
-      if (typeof window.lenis !== "undefined" && window.lenis.resize) {
+      if (typeof window.lenis !== "undefined" && window.lenis && window.lenis.resize) {
         window.lenis.resize();
       }
     }
 
-    window.addEventListener("resize", syncPageScroll);
-    window.addEventListener("speak:layout", syncPageScroll);
+    window.addEventListener("resize", () => syncPageScroll(false), { passive: true });
+    window.addEventListener("speak:layout", () => syncPageScroll(true));
 
-    setTimeout(syncPageScroll, 200);
-    setTimeout(syncPageScroll, 600);
-    setTimeout(syncPageScroll, 1200);
-
-    // Start RAF
-    state.raf = requestAnimationFrame(tick);
+    if (!state.isMobileMode) {
+      setTimeout(() => syncPageScroll(true), 200);
+      setTimeout(() => syncPageScroll(true), 600);
+      setTimeout(() => syncPageScroll(true), 1200);
+      startRaf();
+    } else {
+      updateMobileCounter();
+    }
   }
 
   if (document.readyState === "loading") {

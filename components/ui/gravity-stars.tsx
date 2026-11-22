@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { cn } from "../../lib/utils";
 import { useReducedMotion } from "motion/react";
@@ -168,7 +168,8 @@ const createStarController = (canvas: HTMLCanvasElement): StarController | null 
   };
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    const isSmall = window.innerWidth <= 991;
+    const dpr = isSmall ? 1 : Math.min(window.devicePixelRatio || 1, MAX_DPR);
     const previousWidth = width; const previousHeight = height;
     width = Math.max(1, rect.width); height = Math.max(1, rect.height);
     const pixelWidth = Math.max(1, Math.round(width * dpr)); const pixelHeight = Math.max(1, Math.round(height * dpr));

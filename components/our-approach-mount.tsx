@@ -41,12 +41,19 @@ function mount() {
     setTimeout(refreshScrollSystems, 600);
     window.addEventListener("load", refreshScrollSystems, { once: true });
 
-    // Keep pin positions valid if the logo / fonts change height
+    // Keep pin positions valid if the logo / fonts change height (ignore iOS URL-bar jitter)
     if (typeof ResizeObserver !== "undefined") {
       let timer = 0;
+      let lastH = el.offsetHeight;
+      let lastW = window.innerWidth;
       const ro = new ResizeObserver(() => {
+        const nextH = el.offsetHeight;
+        const nextW = window.innerWidth;
+        if (Math.abs(nextH - lastH) < 4 && Math.abs(nextW - lastW) < 8) return;
+        lastH = nextH;
+        lastW = nextW;
         window.clearTimeout(timer);
-        timer = window.setTimeout(refreshScrollSystems, 80);
+        timer = window.setTimeout(refreshScrollSystems, 150);
       });
       ro.observe(el);
     }

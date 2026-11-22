@@ -121,13 +121,14 @@ svg {
     padding-right: 1.25rem;
   }
 
-  /* Delivery formats — no pin-spacer residue on mobile */
+  /* Delivery formats — native CSS sticky card stack on mobile (overflow: visible required for sticky) */
   .delivery-formats-section,
   .delivery-formats-section .sps-root,
   .sps-root.is-mobile-formats {
     height: auto !important;
-    min-height: 100svh;
+    min-height: 0;
     max-height: none;
+    overflow: visible !important;
   }
 
   .pin-spacer:has(.delivery-formats-section),
@@ -182,18 +183,21 @@ svg {
     width: 100%;
   }
 
-  /* Gallery — responsive pinned kinetic animation */
+  .storytelling-desc .originkit-word {
+    will-change: auto !important;
+  }
+
+  /* Gallery — lightweight native horizontal scroll-snap on mobile (no GSAP pin) */
   .zoom-slider-section,
   .zoom-slider-section.is-mobile-gallery {
-    height: 100svh;
-    min-height: 0;
-    max-height: 100svh;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
     max-width: 100%;
     overflow: hidden;
   }
 
   .zoom-slider-header {
-    top: clamp(4.75rem, 9vh, 6.5rem);
     width: 92%;
   }
 
@@ -374,17 +378,12 @@ svg {
 
   .zoom-slider-section,
   .zoom-slider-section.is-mobile-gallery {
-    min-height: 0;
-    height: 100svh;
-    max-height: 100svh;
-  }
-
-  .zoom-slider-header {
-    top: max(5rem, calc(env(safe-area-inset-top) + 4rem));
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
   }
 
   .zoom-slider-nav-hint {
-    bottom: max(1rem, env(safe-area-inset-bottom));
     gap: 1rem;
   }
 
