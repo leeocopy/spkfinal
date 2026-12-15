@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./css/normalize.css">
   <link rel="preload" href="./fonts/Garet-Heavy.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/Geist-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/event-detail.css?v=12">
+  <link rel="stylesheet" href="./css/event-detail.css?v=13">
 </head>
 <body class="ed-page">
 
@@ -124,23 +124,34 @@
 
           <form class="ed-form-fields" id="ed-form">
             <input type="hidden" name="event" id="ed-form-event" value="">
+            <input type="hidden" name="date" id="ed-form-date" value="">
+            <input type="hidden" name="place" id="ed-form-place" value="">
             <label class="ed-label">
-              <span>Nom et prénom</span>
-              <input id="ed-name" name="name" type="text" required autocomplete="name">
+              <span>Nom et prénom *</span>
+              <input id="ed-name" name="name" type="text" required autocomplete="name" placeholder="Votre nom complet">
             </label>
             <label class="ed-label">
-              <span>Entreprise</span>
-              <input id="ed-company" name="company" type="text" autocomplete="organization">
+              <span>Email professionnel *</span>
+              <input id="ed-email" name="email" type="email" required autocomplete="email" placeholder="nom@entreprise.com">
             </label>
             <label class="ed-label">
-              <span>Email professionnel</span>
-              <input id="ed-email" name="email" type="email" required autocomplete="email">
+              <span>Téléphone *</span>
+              <input id="ed-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+212 6 XX XX XX XX">
             </label>
             <label class="ed-label">
-              <span>Téléphone</span>
-              <input id="ed-phone" name="phone" type="tel" autocomplete="tel">
+              <span>Entreprise / Organisation</span>
+              <input id="ed-company" name="company" type="text" autocomplete="organization" placeholder="Nom de votre entreprise">
             </label>
-            <button class="ed-btn ed-btn--block" type="submit">S'inscrire</button>
+            <label class="ed-label">
+              <span>Poste / Fonction</span>
+              <input id="ed-role" name="role" type="text" autocomplete="organization-title" placeholder="Ex: Manager, Directeur, Founder...">
+            </label>
+            <label class="ed-label">
+              <span>Message / Remarques (optionnel)</span>
+              <textarea id="ed-message" name="message" rows="3" placeholder="Vos attentes ou questions..."></textarea>
+            </label>
+            <button class="ed-btn ed-btn--block" type="submit" id="ed-submit-btn">S'inscrire</button>
+            <p class="ed-form-status" id="ed-form-status" role="status" aria-live="polite" hidden></p>
           </form>
           <p class="ed-privacy">Données utilisées uniquement pour cette inscription.</p>
         </section>
@@ -157,7 +168,7 @@
     </div>
   </footer>
 
-  <script src="./js/speak-events-data.js"></script>
-  <script src="./js/speak-event-detail.js?v=4"></script>
+  <script src="./js/speak-events-data.js?v=2"></script>
+  <script src="./js/speak-event-detail.js?v=6"></script>
 </body>
 </html>

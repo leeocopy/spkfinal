@@ -19,9 +19,10 @@
     const breaks = {
       "Executive Communication in English": ["Executive Communication", "in English"],
       "Leading Meetings with Clarity": ["Leading Meetings", "with Clarity"],
-      "Project Management Augmented by AI": ["Project Management", "Augmented by AI"],
-      "Pitch with Presence": ["Pitch with", "Presence"],
-      "Evening Conversations": ["Evening", "Conversations"],
+      "Business English Masterclass": ["Business English", "Masterclass"],
+      "Public Speaking & Presentation Skills": ["Public Speaking &", "Presentation Skills"],
+      "Risk Management Enhanced by AI": ["Risk Management", "Enhanced by AI"],
+      "Public Speaking Event": ["Public Speaking", "Event"],
     };
     if (breaks[title]) return breaks[title];
     const words = String(title || "").trim().split(/\s+/).filter(Boolean);
@@ -164,6 +165,10 @@
 
   const formEvent = document.querySelector("#ed-form-event");
   if (formEvent) formEvent.value = event.title;
+  const formDate = document.querySelector("#ed-form-date");
+  if (formDate) formDate.value = event.dateLong || event.dateShort || "";
+  const formPlace = document.querySelector("#ed-form-place");
+  if (formPlace) formPlace.value = event.place || "";
 
   if (!upcoming) {
     document.body.classList.add("is-past-event");
@@ -208,17 +213,94 @@
 
   const form = document.querySelector("#ed-form");
   if (form) {
-    form.addEventListener("submit", (e) => {
+    const submitBtn = document.querySelector("#ed-submit-btn");
+    const statusEl = document.querySelector("#ed-form-status");
+    const PRIMARY_EMAIL = "Contact@speak.ma";
+    const CC_EMAIL = "asma@speakgroup.ma";
+
+    const showStatus = (message, kind) => {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      statusEl.textContent = message;
+      statusEl.classList.remove("is-success", "is-error");
+      if (kind) statusEl.classList.add(kind);
+    };
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.querySelector("#ed-name")?.value || "";
-      const company = document.querySelector("#ed-company")?.value || "";
-      const email = document.querySelector("#ed-email")?.value || "";
-      const phone = document.querySelector("#ed-phone")?.value || "";
-      const subject = encodeURIComponent("Inscription — " + event.title);
-      const body = encodeURIComponent(
-        `Événement: ${event.title}\nNom: ${name}\nEntreprise: ${company}\nEmail: ${email}\nTéléphone: ${phone}`
-      );
-      window.location.href = `mailto:Contact@speak.ma?subject=${subject}&body=${body}`;
+      const name = (document.querySelector("#ed-name")?.value || "").trim();
+      const email = (document.querySelector("#ed-email")?.value || "").trim();
+      const phone = (document.querySelector("#ed-phone")?.value || "").trim();
+      const company = (document.querySelector("#ed-company")?.value || "").trim();
+      const role = (document.querySelector("#ed-role")?.value || "").trim();
+      const message = (document.querySelector("#ed-message")?.value || "").trim();
+
+      if (!name || !email || !phone) {
+        showStatus("Veuillez remplir votre nom, email et téléphone.", "is-error");
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Envoi en cours...";
+      }
+      showStatus("Envoi de votre inscription en cours...", "");
+
+      const payload = {
+        _subject: `Inscription — ${event.title} (${event.dateShort || ""})`,
+        _cc: CC_EMAIL,
+        _replyto: email,
+        _template: "table",
+        _captcha: "false",
+        Événement: event.title,
+        Date: event.dateLong || event.dateShort || "",
+        Lieu: event.place || "",
+        Horaires: event.time || "",
+        "Nom et prénom": name,
+        Email: email,
+        Téléphone: phone,
+        Entreprise: company || "—",
+        "Poste / Fonction": role || "—",
+        Message: message || "—",
+      };
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(PRIMARY_EMAIL)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          showStatus(
+            "Merci ! Votre inscription a bien été envoyée à l'équipe Speak. Nous vous confirmerons votre place sous 48h.",
+            "is-success"
+          );
+          form.reset();
+        } else {
+          throw new Error(data.message || "Erreur d'envoi");
+        }
+      } catch (err) {
+        // Fallback: open email client pre-addressed to both recipients
+        const subject = encodeURIComponent(`Inscription — ${event.title}`);
+        const body = encodeURIComponent(
+          `Événement: ${event.title}\nDate: ${event.dateLong || event.dateShort}\nLieu: ${event.place}\nNom: ${name}\nEmail: ${email}\nTéléphone: ${phone}\nEntreprise: ${company}\nPoste: ${role}\nMessage: ${message}`
+        );
+        showStatus(
+          "Ouverture de votre messagerie pour finaliser l'envoi vers Contact@speak.ma et asma@speakgroup.ma...",
+          "is-success"
+        );
+        window.location.href = `mailto:${PRIMARY_EMAIL},${CC_EMAIL}?subject=${subject}&body=${body}`;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "S'inscrire";
+        }
+      }
     });
   }
 })();
