@@ -10,9 +10,9 @@ window.SPEAK_EVENTS = {
       "Une masterclass pratique de 2 heures pour gagner en clarté, fluidité et impact en anglais professionnel.",
     promiseIntro:
       "Deux heures d'anglais business concret — prise de parole, nuance et réflexes immédiatement applicables.",
-    dateShort: "Samedi 19 déc. 2026",
-    dateLong: "Samedi 19 décembre 2026",
-    place: "Nearyo Hotel",
+    dateShort: "Mercredi 16 déc. 2026",
+    dateLong: "Mercredi 16 décembre 2026",
+    place: "Deskech - Gueliz, Marrakech",
     time: "17:00 - 19:00",
     format: "Masterclass (présentiel)",
     image: "./images/formats/format-01-executive-coaching.jpg?v=1",
@@ -42,6 +42,46 @@ window.SPEAK_EVENTS = {
     ],
   },
 
+  "public-speaking-dec19": {
+    status: "upcoming",
+    tag: "Public speak",
+    title: "Public Speaking Event",
+    lead:
+      "Un événement live de prise de parole en anglais — présence, authenticité et impact face au public.",
+    promiseIntro:
+      "Prenez la parole devant un vrai public professionnel : présence, voix et échanges en anglais.",
+    dateShort: "Samedi 19 déc. 2026",
+    dateLong: "Samedi 19 décembre 2026",
+    place: "Nearyo Hotel",
+    time: "18:30 - 21:30",
+    format: "Public Speaking Event (présentiel)",
+    image: "./images/formats/format-02-corporate-training.jpg?v=1",
+    values: [
+      "Une vraie expérience de prise de parole en public",
+      "Format événementiel dynamique",
+      "Rencontres et conversations en anglais",
+      "Un networking ciblé et de qualité",
+    ],
+    agenda: [
+      { time: "18:30 - 19:00", title: "Welcome & check-in", desc: "Accueil des invités et mise en relation.", type: "session" },
+      { time: "19:00 - 20:15", title: "Live talks & stage moments", desc: "Prises de parole inspirantes et interventions live en anglais.", type: "session" },
+      { time: "20:15 - 20:45", title: "Open floor & Q&A", desc: "Réactions du public et échanges ouverts.", type: "session" },
+      { time: "20:45 - 21:30", title: "Networking & closing", desc: "Discussions libres autour d'un verre.", type: "session" },
+    ],
+    speaker: {
+      name: "Speak Hosts",
+      role: "Community & Events · Speak",
+      bio: "L'équipe Speak crée des expériences live où les professionnels prennent la parole et connectent en anglais.",
+      image: "./images/formats/format-02-corporate-training.jpg?v=1",
+    },
+    audience: [
+      "Professionnels en activité",
+      "Entrepreneurs & dirigeants",
+      "Passionnés de prise de parole en public",
+      "Toute personne souhaitant vivre un événement en anglais",
+    ],
+  },
+
   "public-speaking-workshop": {
     status: "upcoming",
     tag: "Workshop",
@@ -50,8 +90,8 @@ window.SPEAK_EVENTS = {
       "Une journée intensive pour structurer vos présentations, maîtriser votre présence et convaincre en anglais.",
     promiseIntro:
       "One-day workshop pour passer d'une présentation correcte à une prise de parole mémorable — en anglais.",
-    dateShort: "Samedi 02 janv. 2027",
-    dateLong: "Samedi 02 janvier 2027",
+    dateShort: "Samedi 09 janv. 2027",
+    dateLong: "Samedi 09 janvier 2027",
     place: "Nearyo Hotel",
     time: "09:00 - 17:00",
     format: "One-day Workshop (présentiel)",
