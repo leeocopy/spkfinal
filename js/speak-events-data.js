@@ -53,7 +53,7 @@ window.SPEAK_EVENTS = {
     dateShort: "Samedi 19 déc. 2026",
     dateLong: "Samedi 19 décembre 2026",
     place: "Nearyo Hotel",
-    time: "18:30 - 21:30",
+    time: "14:00 - 18:00",
     format: "Public Speaking Event (présentiel)",
     image: "./images/formats/format-02-corporate-training.jpg?v=1",
     values: [
@@ -63,10 +63,11 @@ window.SPEAK_EVENTS = {
       "Un networking ciblé et de qualité",
     ],
     agenda: [
-      { time: "18:30 - 19:00", title: "Welcome & check-in", desc: "Accueil des invités et mise en relation.", type: "session" },
-      { time: "19:00 - 20:15", title: "Live talks & stage moments", desc: "Prises de parole inspirantes et interventions live en anglais.", type: "session" },
-      { time: "20:15 - 20:45", title: "Open floor & Q&A", desc: "Réactions du public et échanges ouverts.", type: "session" },
-      { time: "20:45 - 21:30", title: "Networking & closing", desc: "Discussions libres autour d'un verre.", type: "session" },
+      { time: "14:00 - 14:30", title: "Welcome & check-in", desc: "Accueil des invités et mise en relation.", type: "session" },
+      { time: "14:30 - 16:00", title: "Live talks & stage moments", desc: "Prises de parole inspirantes et interventions live en anglais.", type: "session" },
+      { time: "16:00 - 16:15", title: "Pause café", desc: "", type: "break" },
+      { time: "16:15 - 17:15", title: "Open floor & Q&A", desc: "Réactions du public et échanges ouverts.", type: "session" },
+      { time: "17:15 - 18:00", title: "Networking & closing", desc: "Discussions libres et clôture.", type: "session" },
     ],
     speaker: {
       name: "Speak Hosts",
