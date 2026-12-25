@@ -1,10 +1,11 @@
 /* Speak — refined Get in Touch chooser (Call / Email) */
 (function () {
-  // Update the phone here when you have the final number
   const CONTACT = {
-    email: "Contact@speak.ma",
-    phone: "+212661000000",
-    phoneLabel: "+212 6 61 00 00 00",
+    email: "asma@speakgroup.ma",
+    phones: [
+      { phone: "+212672713874", label: "+212 672 713 874" },
+      { phone: "+212655854222", label: "+212 655 854 222" },
+    ],
   };
 
   const ICON_PHONE =
@@ -27,7 +28,20 @@
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "speak-contact-title");
 
-    const telHref = "tel:" + CONTACT.phone.replace(/\s+/g, "");
+    const phonesHtml = CONTACT.phones
+      .map((item) => {
+        const telHref = "tel:" + item.phone.replace(/\s+/g, "");
+        return `
+          <a class="speak-contact__action" href="${telHref}">
+            <span class="speak-contact__icon">${ICON_PHONE}</span>
+            <span class="speak-contact__copy">
+              <span class="speak-contact__label">Call us</span>
+              <span class="speak-contact__meta">${item.label}</span>
+            </span>
+            ${ICON_ARROW}
+          </a>`;
+      })
+      .join("");
     const mailHref =
       "mailto:" +
       CONTACT.email +
@@ -45,14 +59,7 @@
         <div class="speak-contact__rule" aria-hidden="true"></div>
         <p class="speak-contact__lead">Choose the fastest way to reach Speak. We usually reply within one business day.</p>
         <div class="speak-contact__actions">
-          <a class="speak-contact__action" href="${telHref}">
-            <span class="speak-contact__icon">${ICON_PHONE}</span>
-            <span class="speak-contact__copy">
-              <span class="speak-contact__label">Call us</span>
-              <span class="speak-contact__meta">${CONTACT.phoneLabel}</span>
-            </span>
-            ${ICON_ARROW}
-          </a>
+          ${phonesHtml}
           <a class="speak-contact__action" href="${mailHref}">
             <span class="speak-contact__icon">${ICON_MAIL}</span>
             <span class="speak-contact__copy">
