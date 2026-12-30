@@ -231,20 +231,26 @@ function MobileHero() {
     };
   }, []);
 
+  const cmsHero = ((window as Window & { SPEAK_CMS?: any }).SPEAK_CMS?.hero) || {};
+  const heroWord = cmsHero.word || "Speak";
+  const heroEyebrow = cmsHero.eyebrow || "English for the way business moves";
+  const heroSupport = cmsHero.support || "English Happens!";
+  const heroScroll = cmsHero.scrollLabel || "Enter ↓";
+
   return (
     <section
       ref={wrapRef}
       className="speak-mobile-portal"
       data-hero-mode="mobile-portal"
-      aria-label="Speak"
+      aria-label={heroWord}
     >
       <div ref={pinRef} className="speak-mobile-portal__pin">
         <div ref={frontRef} className="speak-mobile-portal__front">
-          <p className="speak-mobile-hero__eyebrow">English for the way business moves</p>
-          <p className="speak-mobile-hero__support">English Happens!</p>
-          <span className="speak-mobile-hero__scroll" aria-hidden="true">Enter ↓</span>
+          <p className="speak-mobile-hero__eyebrow">{heroEyebrow}</p>
+          <p className="speak-mobile-hero__support">{heroSupport}</p>
+          <span className="speak-mobile-hero__scroll" aria-hidden="true">{heroScroll}</span>
         </div>
-        <h1 ref={wordRef} className="speak-mobile-portal__word">Speak</h1>
+        <h1 ref={wordRef} className="speak-mobile-portal__word">{heroWord}</h1>
         <div ref={darkRef} className="speak-mobile-portal__dark" aria-hidden="true" />
       </div>
     </section>
@@ -255,25 +261,31 @@ function Hero() {
   if (isMobileViewport() || isIOS()) {
     return <MobileHero />;
   }
+  const cmsHero = ((window as Window & { SPEAK_CMS?: any }).SPEAK_CMS?.hero) || {};
+  const heroWord = cmsHero.word || "Speak";
+  const heroFocus = cmsHero.focusChar || "e";
+  const heroEyebrow = cmsHero.eyebrow || "English for the way business moves";
+  const heroSupport = cmsHero.support || "English Happens!";
+  const heroScroll = cmsHero.scrollLabel || "Enter ↓";
   const fontFamily = resolveFont();
   return (
     <GlyphPortal
-      word="Speak"
-      focusChar="e"
+      word={heroWord}
+      focusChar={heroFocus}
       fontFamily={fontFamily}
       fontWeight={500}
       scrollLength={2.55}
       interactive={false}
       annotations={false}
-      enterLabel="Enter Speak"
+      enterLabel={`Enter ${heroWord}`}
       className="speak-glyph-portal"
       style={{ ...SPEAK_STYLE, fontFamily }}
       background={fieldBackground}
       front={
         <>
-          <p data-speak-eyebrow="">English for the way business moves</p>
-          <p data-speak-support="">English Happens!</p>
-          <span data-speak-scroll="">Enter ↓</span>
+          <p data-speak-eyebrow="">{heroEyebrow}</p>
+          <p data-speak-support="">{heroSupport}</p>
+          <span data-speak-scroll="">{heroScroll}</span>
         </>
       }
     >

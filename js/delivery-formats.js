@@ -10,7 +10,7 @@
    ============================================================ */
 
 (function () {
-  const slidesData = [
+  const defaultSlidesData = [
     {
       title: "Executive 1:1 Coaching",
       description: "Private, tailored English coaching designed for executives and senior professionals navigating high-stakes communication, negotiations and international leadership.",
@@ -52,6 +52,13 @@
       href: "mailto:Contact@speak.ma?subject=Inquiry%20-%20Networking%20Events",
     },
   ];
+
+  const slidesData =
+    window.SPEAK_CMS &&
+    Array.isArray(window.SPEAK_CMS.deliveryFormats) &&
+    window.SPEAK_CMS.deliveryFormats.length
+      ? window.SPEAK_CMS.deliveryFormats
+      : defaultSlidesData;
 
   function pad2(n) {
     return n < 10 ? "0" + n : String(n);

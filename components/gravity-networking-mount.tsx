@@ -3,6 +3,15 @@ import GravityStars from "./ui/gravity-stars";
 
 function mount() {
   const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 991px)").matches;
+  const cmsNet = ((window as Window & { SPEAK_CMS?: any }).SPEAK_CMS?.networking) || {};
+  const eyebrow = cmsNet.eyebrow || "Networking";
+  const titleLines = String(cmsNet.title || "Where professionals\nmeet in English").split(/\r?\n/);
+  const copy =
+    cmsNet.copy ||
+    "Speak Events create space for meaningful professional exchanges — ideas, introductions and conversations that continue beyond the room.";
+  const ctaText = cmsNet.ctaText || "Join the next gathering";
+  const ctaHref = cmsNet.ctaHref || "mailto:Contact@speak.ma?subject=Networking%20-%20SPEAK";
+
   document.querySelectorAll<HTMLElement>("[data-gravity-networking]").forEach((el) => {
     if (el.dataset.mounted === "true") return;
     el.dataset.mounted = "true";
@@ -18,23 +27,23 @@ function mount() {
         gravity={isMobile ? 0 : 0.9}
       >
         <div className="networking-panel">
-          <span className="networking-eyebrow">Networking</span>
+          <span className="networking-eyebrow">{eyebrow}</span>
           <h2 className="networking-title">
-            Where professionals
-            <br />
-            meet in English
+            {titleLines.map((line, idx) => (
+              <span key={idx}>
+                {idx > 0 && <br />}
+                {line}
+              </span>
+            ))}
           </h2>
           <div className="networking-rule" aria-hidden="true" />
-          <p className="networking-copy">
-            Speak Events create space for meaningful professional exchanges — ideas,
-            introductions and conversations that continue beyond the room.
-          </p>
+          <p className="networking-copy">{copy}</p>
           <a
             className="networking-cta"
-            href="mailto:Contact@speak.ma?subject=Networking%20-%20SPEAK"
+            href={ctaHref}
             data-interactive=""
           >
-            Join the next gathering
+            {ctaText}
           </a>
         </div>
       </GravityStars>

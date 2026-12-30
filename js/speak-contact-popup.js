@@ -1,11 +1,23 @@
 /* Speak — refined Get in Touch chooser (Call / Email) */
 (function () {
+  const cmsPopup =
+    (window.SPEAK_CMS && window.SPEAK_CMS.site && window.SPEAK_CMS.site.contactPopup) || {};
+
   const CONTACT = {
-    email: "asma@speakgroup.ma",
-    phones: [
-      { phone: "+212672713874", label: "+212 672 713 874" },
-      { phone: "+212655854222", label: "+212 655 854 222" },
-    ],
+    eyebrow: cmsPopup.eyebrow || "Contact",
+    title: cmsPopup.title || "Get in Touch",
+    lead:
+      cmsPopup.lead ||
+      "Choose the fastest way to reach Speak. We usually reply within one business day.",
+    note: cmsPopup.note || "Marrakech · Corporate English",
+    email: cmsPopup.email || "asma@speakgroup.ma",
+    phones:
+      Array.isArray(cmsPopup.phones) && cmsPopup.phones.length
+        ? cmsPopup.phones
+        : [
+            { phone: "+212672713874", label: "+212 672 713 874" },
+            { phone: "+212655854222", label: "+212 655 854 222" },
+          ],
   };
 
   const ICON_PHONE =
@@ -54,10 +66,10 @@
         <button type="button" class="speak-contact__close" data-speak-contact-close aria-label="Close">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1l10 10M11 1 1 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
         </button>
-        <p class="speak-contact__eyebrow">Contact</p>
-        <h2 class="speak-contact__title" id="speak-contact-title">Get in Touch</h2>
+        <p class="speak-contact__eyebrow">${CONTACT.eyebrow}</p>
+        <h2 class="speak-contact__title" id="speak-contact-title">${CONTACT.title}</h2>
         <div class="speak-contact__rule" aria-hidden="true"></div>
-        <p class="speak-contact__lead">Choose the fastest way to reach Speak. We usually reply within one business day.</p>
+        <p class="speak-contact__lead">${CONTACT.lead}</p>
         <div class="speak-contact__actions">
           ${phonesHtml}
           <a class="speak-contact__action" href="${mailHref}">
@@ -69,7 +81,7 @@
             ${ICON_ARROW}
           </a>
         </div>
-        <p class="speak-contact__note">Marrakech · Corporate English</p>
+        <p class="speak-contact__note">${CONTACT.note}</p>
       </div>
     `;
 

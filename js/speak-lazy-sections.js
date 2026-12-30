@@ -4,12 +4,12 @@
   var SECTIONS = [
     {
       selector: "[data-our-approach]",
-      src: "./js/our-approach.js?v=15",
+      src: "./js/our-approach.js?v=16",
       hashes: ["#approach"],
     },
     {
       selector: "[data-gravity-networking]",
-      src: "./js/gravity-networking.js?v=3",
+      src: "./js/gravity-networking.js?v=4",
       hashes: ["#networking"],
     },
   ];
