@@ -78,16 +78,31 @@ export default function OurApproach() {
     };
   }, []);
 
+  const cms = (typeof window !== "undefined" && (window as any).SPEAK_CMS?.ourApproach) || {};
+  const eyebrow = cms.eyebrow || "Method";
+  const title = cms.title || "Our Approach";
+  const logoImage = cms.logoImage || "./images/brand/speak-logo-ribbons.png";
+  const quote =
+    cms.quote ||
+    "We kept seeing the same pattern — professionals with real potential held back by English that works in theory but fails in meetings, presentations and negotiations. Speak exists to align practice, confidence and real business conversations into one clear path.";
+  const attributionName = cms.attributionName || "Speak";
+  const attributionRole = cms.attributionRole || "Corporate English & Professional Experiences";
+  const tiers = Array.isArray(cms.tiers) && cms.tiers.length >= 3 ? cms.tiers : [
+    { title: "01 · SITUATIONS", line1: "Meetings, pitches & negotiations", line2: "where English must work" },
+    { title: "02 · PRACTICE", line1: "Coaching, workshops & events", line2: "built around real work" },
+    { title: "03 · CONFIDENCE", line1: "Presence, clarity", line2: "& precision" },
+  ];
+
   return (
     <section
       ref={sectionRef}
       className="oa-section"
       style={{ fontFamily: "'DM Sans', sans-serif" }}
-      aria-label="Our Approach"
+      aria-label={title}
     >
       <header className="oa-section-head">
-        <p className="oa-section-eyebrow">Method</p>
-        <h2 className="oa-section-title">Our Approach</h2>
+        <p className="oa-section-eyebrow">{eyebrow}</p>
+        <h2 className="oa-section-title">{title}</h2>
       </header>
 
       <div className="oa-inner">
@@ -95,8 +110,8 @@ export default function OurApproach() {
         <div className="oa-text-block">
           <div className="oa-portrait oa-portrait--logo">
             <img
-              src="./images/brand/speak-logo-ribbons.png"
-              alt="Speak"
+              src={logoImage}
+              alt={attributionName}
               className="oa-portrait-img oa-portrait-img--logo"
               decoding="async"
               width={420}
@@ -109,17 +124,11 @@ export default function OurApproach() {
               {"\u201C"}
             </span>
 
-            <p className="oa-quote-text">
-              We kept seeing the same pattern — professionals with real
-              potential held back by English that works in theory but fails
-              in meetings, presentations and negotiations. Speak exists to
-              align practice, confidence and real business conversations into
-              one clear path.
-            </p>
+            <p className="oa-quote-text">{quote}</p>
 
             <div className="oa-attr">
-              <p>Speak</p>
-              <p>Corporate English &amp; Professional Experiences</p>
+              <p>{attributionName}</p>
+              <p>{attributionRole}</p>
             </div>
           </div>
         </div>
@@ -157,7 +166,7 @@ export default function OurApproach() {
               onClick={() => setHovered("situations")}
               tabIndex={0}
               role="button"
-              aria-label="01 Situations"
+              aria-label={tiers[0].title}
             >
               <polygon
                 points="5,98 95,98 80,67 20,67"
@@ -179,7 +188,7 @@ export default function OurApproach() {
                 letterSpacing="0.06em"
                 style={{ pointerEvents: "none" }}
               >
-                01 · SITUATIONS
+                {tiers[0].title}
               </text>
               <text
                 x="50"
@@ -193,7 +202,7 @@ export default function OurApproach() {
                 letterSpacing="0.01em"
                 style={{ pointerEvents: "none" }}
               >
-                Meetings, pitches &amp; negotiations
+                {tiers[0].line1}
               </text>
               <text
                 x="50"
@@ -207,7 +216,7 @@ export default function OurApproach() {
                 letterSpacing="0.01em"
                 style={{ pointerEvents: "none" }}
               >
-                where English must work
+                {tiers[0].line2}
               </text>
             </g>
 
@@ -220,7 +229,7 @@ export default function OurApproach() {
               onClick={() => setHovered("practice")}
               tabIndex={0}
               role="button"
-              aria-label="02 Practice"
+              aria-label={tiers[1].title}
             >
               <polygon
                 points="20,67 80,67 65,35 35,35"
@@ -242,7 +251,7 @@ export default function OurApproach() {
                 letterSpacing="0.06em"
                 style={{ pointerEvents: "none" }}
               >
-                02 · PRACTICE
+                {tiers[1].title}
               </text>
               <text
                 x="50"
@@ -256,7 +265,7 @@ export default function OurApproach() {
                 letterSpacing="0.01em"
                 style={{ pointerEvents: "none" }}
               >
-                Coaching, workshops &amp; events
+                {tiers[1].line1}
               </text>
               <text
                 x="50"
@@ -270,7 +279,7 @@ export default function OurApproach() {
                 letterSpacing="0.01em"
                 style={{ pointerEvents: "none" }}
               >
-                built around real work
+                {tiers[1].line2}
               </text>
             </g>
 
@@ -283,7 +292,7 @@ export default function OurApproach() {
               onClick={() => setHovered("confidence")}
               tabIndex={0}
               role="button"
-              aria-label="03 Confidence"
+              aria-label={tiers[2].title}
             >
               <polygon
                 points="35,35 65,35 50,4"
@@ -295,54 +304,47 @@ export default function OurApproach() {
               />
               <text
                 x="50"
-                y="19"
                 y="20.5"
                 textAnchor="middle"
                 fill="#ffffff"
                 fillOpacity="0.98"
                 fontFamily="DM Sans, sans-serif"
-                fontSize="2.8"
                 fontSize="1.8"
                 fontWeight="700"
-                letterSpacing="0.05em"
                 letterSpacing="0.02em"
                 textLength="14.2"
                 lengthAdjust="spacingAndGlyphs"
                 style={{ pointerEvents: "none" }}
               >
-                03 · CONFIDENCE
+                {tiers[2].title}
               </text>
               <text
                 x="50"
-                y="26"
                 y="25.8"
                 textAnchor="middle"
                 fill="#ffffff"
                 fillOpacity="0.82"
                 fontFamily="DM Sans, sans-serif"
-                fontSize="1.7"
                 fontSize="1.45"
                 fontWeight="400"
                 letterSpacing="0.01em"
                 style={{ pointerEvents: "none" }}
               >
-                Presence, clarity
+                {tiers[2].line1}
               </text>
               <text
                 x="50"
-                y="30"
                 y="29.5"
                 textAnchor="middle"
                 fill="#ffffff"
                 fillOpacity="0.82"
                 fontFamily="DM Sans, sans-serif"
-                fontSize="1.7"
                 fontSize="1.45"
                 fontWeight="400"
                 letterSpacing="0.01em"
                 style={{ pointerEvents: "none" }}
               >
-                &amp; precision
+                {tiers[2].line2}
               </text>
             </g>
           </svg>

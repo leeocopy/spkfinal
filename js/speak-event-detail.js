@@ -215,8 +215,9 @@
   if (form) {
     const submitBtn = document.querySelector("#ed-submit-btn");
     const statusEl = document.querySelector("#ed-form-status");
-    const PRIMARY_EMAIL = "Contact@speak.ma";
-    const CC_EMAIL = "asma@speakgroup.ma";
+    const cmsEvents = (window.SPEAK_CMS && window.SPEAK_CMS.events) || {};
+    const PRIMARY_EMAIL = cmsEvents.registrationEmail || "Contact@speak.ma";
+    const CC_EMAIL = cmsEvents.registrationCc || "asma@speakgroup.ma";
 
     const showStatus = (message, kind) => {
       if (!statusEl) return;

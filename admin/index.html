@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SPEAK Studio — Content CMS</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css?v=1">
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="login-view" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/images/speak-icon.png?v=3" alt="SPEAK" class="login-logo" width="44" height="44">
+        <div>
+          <h1 class="login-title">SPEAK Studio</h1>
+          <p class="login-subtitle">Content &amp; Media Manager</p>
+        </div>
+      </div>
+
+      <div id="setup-alert" class="alert alert--warn" hidden></div>
+
+      <form id="login-form" class="login-form">
+        <label class="field">
+          <span class="field__label">Admin Password</span>
+          <input id="login-password" type="password" class="input" placeholder="Enter your admin password" autocomplete="current-password" required>
+        </label>
+        <p id="login-error" class="form-error" hidden></p>
+        <button id="login-submit" type="submit" class="btn btn--primary btn--block">Sign in to CMS</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="/" class="link-muted">&larr; Back to SPEAK website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP VIEW -->
+  <div id="app-view" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar__head">
+        <a href="/" target="_blank" rel="noopener" class="sidebar__brand" title="Open live website">
+          <img src="/images/speak-icon.png?v=3" alt="SPEAK" width="32" height="32">
+          <div>
+            <strong>SPEAK</strong>
+            <span>Studio CMS</span>
+          </div>
+        </a>
+        <button id="sidebar-close" type="button" class="icon-btn mobile-only" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar__nav" aria-label="CMS Sections"></nav>
+
+      <div class="sidebar__foot">
+        <div id="mode-badge" class="mode-badge">Connecting...</div>
+        <div class="sidebar__actions">
+          <a href="/" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">View Site &#8599;</a>
+          <button id="logout-btn" type="button" class="btn btn--ghost btn--sm">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button id="sidebar-open" type="button" class="icon-btn mobile-only" aria-label="Open menu">&#9776;</button>
+          <div>
+            <h2 id="section-title" class="topbar__title">Loading...</h2>
+            <p id="section-desc" class="topbar__desc"></p>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <span id="dirty-pill" class="pill pill--clean">All saved</span>
+          <button id="discard-btn" type="button" class="btn btn--secondary btn--sm" hidden>Discard</button>
+          <button id="publish-btn" type="button" class="btn btn--primary">Publish Changes</button>
+        </div>
+      </header>
+
+      <div id="env-warning-banner" class="banner banner--warn" hidden></div>
+
+      <main id="editor-root" class="editor-main"></main>
+    </div>
+  </div>
+
+  <!-- MEDIA PICKER MODAL -->
+  <div id="media-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+    <div class="modal__backdrop" data-close-media></div>
+    <div class="modal__dialog">
+      <div class="modal__head">
+        <div>
+          <h3 id="media-modal-title">Media Library</h3>
+          <p class="muted-sm">Choose an existing image or upload a new photo.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-media aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__toolbar">
+        <input id="media-search" type="search" class="input input--sm" placeholder="Filter by filename or folder...">
+        <label class="btn btn--primary btn--sm file-btn">
+          <span>+ Upload Photo</span>
+          <input id="media-modal-upload" type="file" accept="image/*" hidden>
+        </label>
+      </div>
+      <div id="media-modal-grid" class="media-grid"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="/admin/admin.js?v=1"></script>
+</body>
+</html>
