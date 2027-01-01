@@ -359,19 +359,19 @@ window.SPEAK_CMS = {
         "tag": "Workshop",
         "title": "Public Speaking & Presentation Skills",
         "cardDesc": "One-day workshop on stage presence, structure and confident delivery.",
-        "lead": "Une journée intensive pour structurer vos présentations, maîtriser votre présence et convaincre en anglais.",
-        "promiseIntro": "One-day workshop pour passer d'une présentation correcte à une prise de parole mémorable — en anglais.",
-        "dateShort": "Samedi 09 janv. 2027",
-        "dateLong": "Samedi 09 janvier 2027",
+        "lead": "An intensive one-day workshop to structure your presentations, strengthen your presence, and deliver persuasive presentations in English.",
+        "promiseIntro": "A one-day workshop to take your presentations from good to memorable - in English.",
+        "dateShort": "Saturday Jan 09, 2027",
+        "dateLong": "Saturday Jan 09, 2027",
         "place": "Nearyo Hotel",
-        "time": "09:00 - 17:00",
-        "format": "One-day Workshop (présentiel)",
+        "time": "9 AM - 5 PM",
+        "format": "One-day Workshop (In-person)",
         "image": "./images/formats/format-04-corporate-seminars.jpg?v=1",
         "values": [
-          "Des passages sur scène guidés",
-          "Une structure de présentation claire",
-          "Feedback individuel sur la voix et la posture",
-          "Un networking ciblé et de qualité"
+          "Guided on-stage presentations",
+          "A clear presentation structure",
+          "Individual feedback on voice and body language",
+          "Meaningful, targeted networking"
         ],
         "agenda": [
           {
@@ -420,14 +420,14 @@ window.SPEAK_CMS = {
         "speaker": {
           "name": "Lina Cherkaoui",
           "role": "Public Speaking Coach · Speak",
-          "bio": "Travaille la présence, la structure narrative et la confiance à l'oral pour les présentations executive.",
+          "bio": "Develop your presence, storytelling skills, and confidence when delivering executive presentations.",
           "image": "./images/formats/format-04-corporate-seminars.jpg?v=1"
         },
         "audience": [
-          "Dirigeants & managers",
-          "Founders & entrepreneurs",
-          "Consultants & sales leaders",
-          "Professionnels qui présentent en anglais"
+          "Executives and managers",
+          "Founders and entrepreneurs",
+          "Consultants and sales leaders",
+          "Professionals who deliver presentations in English"
         ]
       },
       {
@@ -438,19 +438,19 @@ window.SPEAK_CMS = {
         "tag": "Public speak",
         "title": "Public Speaking Event",
         "cardDesc": "Live public speaking experience — voice, presence and real audience impact.",
-        "lead": "Un événement live de prise de parole en anglais — pas un workshop, une vraie expérience de scène et d'audience.",
-        "promiseIntro": "Prenez la parole devant un vrai public professionnel : présence, authenticité et échanges en anglais.",
-        "dateShort": "Samedi 16 janv. 2027",
-        "dateLong": "Samedi 16 janvier 2027",
+        "lead": "A live public speaking event in English, with real stage experience in front of an audience.",
+        "promiseIntro": "Speak in front of a real professional audience, bringing together presence, authenticity, and meaningful conversations in English.",
+        "dateShort": "Saturday Jan 16, 2027",
+        "dateLong": "Saturday Jan 16, 2027",
         "place": "Nearyo Hotel",
         "time": "2 PM",
-        "format": "Public Speaking Event (présentiel)",
+        "format": "Public Speaking Event (In-person)",
         "image": "./images/formats/format-05-networking-events.jpg?v=1",
         "values": [
-          "Une vraie expérience de prise de parole en public",
-          "Format événementiel dynamique (hors workshop)",
-          "Rencontres et conversations en anglais",
-          "Un networking ciblé et de qualité"
+          "A real public speaking experience",
+          "A dynamic event format",
+          "Opportunities to meet and converse in English",
+          "Meaningful, targeted networking"
         ],
         "agenda": [
           {
@@ -487,99 +487,105 @@ window.SPEAK_CMS = {
         "speaker": {
           "name": "Speak Hosts",
           "role": "Community & Events · Speak",
-          "bio": "L'équipe Speak crée des expériences live où les professionnels prennent la parole et connectent en anglais.",
+          "bio": "The Speak team creates live experiences where professionals speak, connect, and engage in English.",
           "image": "./images/formats/format-05-networking-events.jpg?v=1"
         },
         "audience": [
-          "Professionnels en activité",
-          "Entrepreneurs & dirigeants",
-          "Passionnés de prise de parole en public",
-          "Toute personne souhaitant vivre un événement en anglais"
+          "Working professionals",
+          "Entrepreneurs and business leaders",
+          "Public speaking enthusiasts",
+          "Anyone looking to experience an event in English"
         ]
       },
       {
         "slug": "risk-management-ai",
         "status": "upcoming",
-        "month": "Jan",
-        "day": "30",
+        "month": "March",
+        "day": "13",
         "tag": "Workshop",
         "title": "Risk Management Enhanced by AI",
         "cardDesc": "One-day workshop on anticipating and managing risk with AI tools.",
-        "lead": "Une journée pratique pour intégrer l'intelligence artificielle dans l'identification, l'évaluation et le pilotage des risques.",
-        "promiseIntro": "One-day workshop pour anticiper plus vite, décider plus juste et communiquer vos analyses de risque avec impact.",
-        "dateShort": "Samedi 30 janv. 2027",
-        "dateLong": "Samedi 30 janvier 2027",
+        "lead": "Explore how AI can support risk identification, assessment, and decision-making through practical applications and real-world business scenarios.",
+        "promiseIntro": "A one-day workshop to anticipate risks faster, make better-informed decisions, and communicate your risk assessments with confidence and impact.",
+        "dateShort": "Saturday March 13, 2027",
+        "dateLong": "Saturday March 13, 2027",
         "place": "Nearyo Hotel",
-        "time": "09:00 - 17:00",
-        "format": "One-day Workshop (présentiel)",
+        "time": "9 AM - 5 PM",
+        "format": "One-day Workshop (In-person)",
         "image": "./images/formats/format-03-executive-workshops.jpg?v=1",
         "values": [
-          "Des cas d'usage concrets en gestion des risques",
-          "Une approche pratique et collaborative",
-          "Des workflows IA applicables immédiatement",
-          "Un networking ciblé et de qualité"
+          "Real-world applications of AI in risk management",
+          "A practical and collaborative approach",
+          "AI-powered workflows you can apply right away",
+          "Meaningful, targeted networking"
         ],
         "agenda": [
           {
-            "time": "09:00 - 09:30",
-            "title": "Accueil & introduction",
-            "desc": "Tour de table et cartographie des enjeux risque.",
+            "time": "9 AM - 9:30",
+            "title": "Welcome & introduction",
+            "desc": "",
             "type": "session"
           },
           {
-            "time": "09:30 - 11:00",
+            "time": "9:30 - 11:00",
             "title": "AI foundations for risk management",
-            "desc": "Comment l'IA accélère la détection et l'analyse de scénarios.",
+            "desc": "How AI speeds up risk detection and scenario analysis.",
             "type": "session"
           },
           {
             "time": "11:00 - 11:15",
-            "title": "Pause café",
+            "title": "Networking break",
             "desc": "",
             "type": "break"
           },
           {
-            "time": "11:15 - 13:00",
-            "title": "Risk modeling & mitigation with AI",
-            "desc": "Atelier pratique sur matrices de risques et plans de mitigation.",
+            "time": "11:15 - 1 PM",
+            "title": "AI for risk identification and assessment",
+            "desc": "Live demo and team practice",
             "type": "session"
           },
           {
-            "time": "13:00 - 14:00",
-            "title": "Déjeuner",
+            "time": "1 PM - 2 PM",
+            "title": "Lunch break",
             "desc": "",
             "type": "break"
           },
           {
-            "time": "14:00 - 15:30",
-            "title": "Executive risk reporting in English",
-            "desc": "Présenter les risques et aligner les décideurs avec clarté.",
+            "time": "2 PM - 3:30",
+            "title": "Early warning and resilience",
+            "desc": "Crisis simulation",
             "type": "session"
           },
           {
-            "time": "15:30 - 15:45",
-            "title": "Pause",
+            "time": "3:30 - 3:45",
+            "title": "Networking break",
             "desc": "",
             "type": "break"
           },
           {
-            "time": "15:45 - 17:00",
-            "title": "Playbook & clôture",
-            "desc": "Votre kit d'outils IA + plan d'action opérationnel.",
+            "time": "3:45 - 4:45 PM",
+            "title": "Risks of AI and governance",
+            "desc": "Board debate",
+            "type": "session"
+          },
+          {
+            "time": "4:45 - 5 PM",
+            "title": "Closing",
+            "desc": "",
             "type": "session"
           }
         ],
         "speaker": {
           "name": "Yassine El Amrani",
           "role": "Risk & AI Transformation Advisor",
-          "bio": "Accompagne les équipes sur l'intégration pragmatique de l'IA dans la gestion des risques, le pilotage et la prise de décision.",
+          "bio": "Supports teams in the practical integration of AI into risk management, performance monitoring, and decision-making.",
           "image": "./images/formats/format-03-executive-workshops.jpg?v=1"
         },
         "audience": [
-          "Risk Managers & Compliance",
-          "Project Managers & PMO",
-          "Directeurs opérationnels",
-          "Cadres en transformation digitale"
+          "Risk and Compliance Managers",
+          "Project Managers and PMO Professionals",
+          "Operations Directors",
+          "Digital Transformation Leaders"
         ]
       }
     ]
