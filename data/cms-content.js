@@ -9,12 +9,30 @@ window.SPEAK_CMS = {
     "navLogo": "./images/speak-icon.png?v=3",
     "navCta": "Get in Touch",
     "navLinks": [
-      { "label": "Programmes", "href": "#projects" },
-      { "label": "Story", "href": "#storytelling" },
-      { "label": "Gallery", "href": "#gallery" },
-      { "label": "Approach", "href": "#approach" },
-      { "label": "Events", "href": "#tedx-deck-section" },
-      { "label": "Community", "href": "#networking" }
+      {
+        "label": "Programmes",
+        "href": "#projects"
+      },
+      {
+        "label": "Story",
+        "href": "#storytelling"
+      },
+      {
+        "label": "Gallery",
+        "href": "#gallery"
+      },
+      {
+        "label": "Approach",
+        "href": "#approach"
+      },
+      {
+        "label": "Events",
+        "href": "#tedx-deck-section"
+      },
+      {
+        "label": "Community",
+        "href": "#networking"
+      }
     ],
     "contactPopup": {
       "eyebrow": "Contact",
@@ -23,8 +41,14 @@ window.SPEAK_CMS = {
       "note": "Marrakech · Corporate English",
       "email": "asma@speakgroup.ma",
       "phones": [
-        { "phone": "+212672713874", "label": "+212 672 713 874" },
-        { "phone": "+212655854222", "label": "+212 655 854 222" }
+        {
+          "phone": "+212672713874",
+          "label": "+212 672 713 874"
+        },
+        {
+          "phone": "+212655854222",
+          "label": "+212 655 854 222"
+        }
       ]
     }
   },
@@ -45,7 +69,10 @@ window.SPEAK_CMS = {
       "title": "Executive 1:1 Coaching",
       "description": "Private, tailored English coaching designed for executives and senior professionals navigating high-stakes communication, negotiations and international leadership.",
       "image": "./images/formats/format-01-executive-coaching.jpg?v=1",
-      "tags": ["Bespoke", "Confidential"],
+      "tags": [
+        "Bespoke",
+        "Confidential"
+      ],
       "cta": "Inquire Now",
       "href": "mailto:Contact@speak.ma?subject=Inquiry%20-%20Executive%201:1%20Coaching"
     },
@@ -53,7 +80,10 @@ window.SPEAK_CMS = {
       "title": "Corporate English Training",
       "description": "Tailored English development programmes that equip teams with the communication skills to collaborate, perform and grow across borders.",
       "image": "./images/formats/format-02-corporate-training.jpg?v=1",
-      "tags": ["Corporate", "Tailored"],
+      "tags": [
+        "Corporate",
+        "Tailored"
+      ],
       "cta": "Inquire Now",
       "href": "mailto:Contact@speak.ma?subject=Inquiry%20-%20Corporate%20English%20Training"
     },
@@ -61,7 +91,10 @@ window.SPEAK_CMS = {
       "title": "Executive Workshops",
       "description": "Intensive, interactive experiences focused on public speaking, negotiation, presentations and leadership communication in English.",
       "image": "./images/formats/format-03-executive-workshops.jpg?v=1",
-      "tags": ["Interactive", "High-impact"],
+      "tags": [
+        "Interactive",
+        "High-impact"
+      ],
       "cta": "Inquire Now",
       "href": "mailto:Contact@speak.ma?subject=Inquiry%20-%20Executive%20Workshops"
     },
@@ -69,7 +102,10 @@ window.SPEAK_CMS = {
       "title": "Corporate Seminars & Experiences",
       "description": "Immersive learning experiences that combine professional development, team interaction and meaningful communication.",
       "image": "./images/formats/format-04-corporate-seminars.jpg?v=1",
-      "tags": ["Immersive", "Team Development"],
+      "tags": [
+        "Immersive",
+        "Team Development"
+      ],
       "cta": "Inquire Now",
       "href": "mailto:Contact@speak.ma?subject=Inquiry%20-%20Corporate%20Seminars"
     },
@@ -77,7 +113,10 @@ window.SPEAK_CMS = {
       "title": "Business Networking & Events",
       "description": "Curated professional gatherings designed to encourage meaningful conversations, new connections and confident English communication.",
       "image": "./images/formats/format-05-networking-events.jpg?v=1",
-      "tags": ["Networking", "Community"],
+      "tags": [
+        "Networking",
+        "Community"
+      ],
       "cta": "Inquire Now",
       "href": "mailto:Contact@speak.ma?subject=Inquiry%20-%20Networking%20Events"
     }
@@ -149,11 +188,26 @@ window.SPEAK_CMS = {
     "title": "Speak Gallery",
     "subheading": "Drag horizontally to explore the moments",
     "items": [
-      { "title": "Evening Networking", "image": "./images/vault/vault-01.jpeg?v=2" },
-      { "title": "Corporate Workshop", "image": "./images/vault/vault-02.jpeg?v=2" },
-      { "title": "Public Speaking", "image": "./images/vault/vault-03.jpeg?v=2" },
-      { "title": "Rooftop Connections", "image": "./images/vault/vault-04.jpeg?v=2" },
-      { "title": "Business Conversations", "image": "./images/vault/vault-05.jpeg?v=2" }
+      {
+        "title": "Evening Networking",
+        "image": "./images/vault/vault-01.jpeg?v=2"
+      },
+      {
+        "title": "Corporate Workshop",
+        "image": "./images/vault/vault-02.jpeg?v=2"
+      },
+      {
+        "title": "Public Speaking",
+        "image": "./images/vault/vault-03.jpeg?v=2"
+      },
+      {
+        "title": "Rooftop Connections",
+        "image": "./images/vault/vault-04.jpeg?v=2"
+      },
+      {
+        "title": "Business Conversations",
+        "image": "./images/vault/vault-05.jpeg?v=2"
+      }
     ]
   },
   "networking": {
@@ -171,7 +225,7 @@ window.SPEAK_CMS = {
     "items": [
       {
         "slug": "business-english-masterclass",
-        "status": "upcoming",
+        "status": "past",
         "month": "Dec",
         "day": "16",
         "tag": "Masterclass",
@@ -192,10 +246,30 @@ window.SPEAK_CMS = {
           "Un networking ciblé et de qualité"
         ],
         "agenda": [
-          { "time": "17:00 - 17:20", "title": "Accueil & cadrage", "desc": "Tour de table et enjeux clés en anglais professionnel.", "type": "session" },
-          { "time": "17:20 - 18:10", "title": "Clarity & executive phrasing", "desc": "Structurer son message avec précision en réunion et à l'oral.", "type": "session" },
-          { "time": "18:10 - 18:45", "title": "Live business practice", "desc": "Échanges guidés, objections et feedback direct Speak.", "type": "session" },
-          { "time": "18:45 - 19:00", "title": "Takeaways & networking", "desc": "Points clés et échanges libres.", "type": "session" }
+          {
+            "time": "17:00 - 17:20",
+            "title": "Accueil & cadrage",
+            "desc": "Tour de table et enjeux clés en anglais professionnel.",
+            "type": "session"
+          },
+          {
+            "time": "17:20 - 18:10",
+            "title": "Clarity & executive phrasing",
+            "desc": "Structurer son message avec précision en réunion et à l'oral.",
+            "type": "session"
+          },
+          {
+            "time": "18:10 - 18:45",
+            "title": "Live business practice",
+            "desc": "Échanges guidés, objections et feedback direct Speak.",
+            "type": "session"
+          },
+          {
+            "time": "18:45 - 19:00",
+            "title": "Takeaways & networking",
+            "desc": "Points clés et échanges libres.",
+            "type": "session"
+          }
         ],
         "speaker": {
           "name": "Speak Facilitators",
@@ -212,7 +286,7 @@ window.SPEAK_CMS = {
       },
       {
         "slug": "public-speaking-dec19",
-        "status": "upcoming",
+        "status": "past",
         "month": "Dec",
         "day": "19",
         "tag": "Public speak",
@@ -233,11 +307,36 @@ window.SPEAK_CMS = {
           "Un networking ciblé et de qualité"
         ],
         "agenda": [
-          { "time": "14:00 - 14:30", "title": "Welcome & check-in", "desc": "Accueil des invités et mise en relation.", "type": "session" },
-          { "time": "14:30 - 16:00", "title": "Live talks & stage moments", "desc": "Prises de parole inspirantes et interventions live en anglais.", "type": "session" },
-          { "time": "16:00 - 16:15", "title": "Pause café", "desc": "", "type": "break" },
-          { "time": "16:15 - 17:15", "title": "Open floor & Q&A", "desc": "Réactions du public et échanges ouverts.", "type": "session" },
-          { "time": "17:15 - 18:00", "title": "Networking & closing", "desc": "Discussions libres et clôture.", "type": "session" }
+          {
+            "time": "14:00 - 14:30",
+            "title": "Welcome & check-in",
+            "desc": "Accueil des invités et mise en relation.",
+            "type": "session"
+          },
+          {
+            "time": "14:30 - 16:00",
+            "title": "Live talks & stage moments",
+            "desc": "Prises de parole inspirantes et interventions live en anglais.",
+            "type": "session"
+          },
+          {
+            "time": "16:00 - 16:15",
+            "title": "Pause café",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "16:15 - 17:15",
+            "title": "Open floor & Q&A",
+            "desc": "Réactions du public et échanges ouverts.",
+            "type": "session"
+          },
+          {
+            "time": "17:15 - 18:00",
+            "title": "Networking & closing",
+            "desc": "Discussions libres et clôture.",
+            "type": "session"
+          }
         ],
         "speaker": {
           "name": "Speak Hosts",
@@ -275,13 +374,48 @@ window.SPEAK_CMS = {
           "Un networking ciblé et de qualité"
         ],
         "agenda": [
-          { "time": "09:00 - 09:30", "title": "Accueil & warm-up", "desc": "Ancrage corporel et objectifs de la journée.", "type": "session" },
-          { "time": "09:30 - 11:00", "title": "Presentation architecture", "desc": "Hook, fil conducteur, messages clés et conclusion.", "type": "session" },
-          { "time": "11:00 - 11:15", "title": "Pause café", "desc": "", "type": "break" },
-          { "time": "11:15 - 13:00", "title": "Voice, pace & stage presence", "desc": "Rythme, pauses, regard et gestion du stress.", "type": "session" },
-          { "time": "13:00 - 14:00", "title": "Déjeuner", "desc": "", "type": "break" },
-          { "time": "14:00 - 15:45", "title": "Live presentations", "desc": "Passages pratiques devant le groupe + feedback Speak.", "type": "session" },
-          { "time": "15:45 - 17:00", "title": "Refinement & Q&A mastery", "desc": "Répondre aux questions difficiles et ancrer ses réflexes.", "type": "session" }
+          {
+            "time": "09:00 - 09:30",
+            "title": "Accueil & warm-up",
+            "desc": "Ancrage corporel et objectifs de la journée.",
+            "type": "session"
+          },
+          {
+            "time": "09:30 - 11:00",
+            "title": "Presentation architecture",
+            "desc": "Hook, fil conducteur, messages clés et conclusion.",
+            "type": "session"
+          },
+          {
+            "time": "11:00 - 11:15",
+            "title": "Pause café",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "11:15 - 13:00",
+            "title": "Voice, pace & stage presence",
+            "desc": "Rythme, pauses, regard et gestion du stress.",
+            "type": "session"
+          },
+          {
+            "time": "13:00 - 14:00",
+            "title": "Déjeuner",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "14:00 - 15:45",
+            "title": "Live presentations",
+            "desc": "Passages pratiques devant le groupe + feedback Speak.",
+            "type": "session"
+          },
+          {
+            "time": "15:45 - 17:00",
+            "title": "Refinement & Q&A mastery",
+            "desc": "Répondre aux questions difficiles et ancrer ses réflexes.",
+            "type": "session"
+          }
         ],
         "speaker": {
           "name": "Lina Cherkaoui",
@@ -300,14 +434,14 @@ window.SPEAK_CMS = {
         "slug": "risk-management-ai",
         "status": "upcoming",
         "month": "Jan",
-        "day": "16",
+        "day": "30",
         "tag": "Workshop",
         "title": "Risk Management Enhanced by AI",
         "cardDesc": "One-day workshop on anticipating and managing risk with AI tools.",
         "lead": "Une journée pratique pour intégrer l'intelligence artificielle dans l'identification, l'évaluation et le pilotage des risques.",
         "promiseIntro": "One-day workshop pour anticiper plus vite, décider plus juste et communiquer vos analyses de risque avec impact.",
-        "dateShort": "Samedi 16 janv. 2027",
-        "dateLong": "Samedi 16 janvier 2027",
+        "dateShort": "Samedi 30 janv. 2027",
+        "dateLong": "Samedi 30 janvier 2027",
         "place": "Nearyo Hotel",
         "time": "09:00 - 17:00",
         "format": "One-day Workshop (présentiel)",
@@ -319,14 +453,54 @@ window.SPEAK_CMS = {
           "Un networking ciblé et de qualité"
         ],
         "agenda": [
-          { "time": "09:00 - 09:30", "title": "Accueil & introduction", "desc": "Tour de table et cartographie des enjeux risque.", "type": "session" },
-          { "time": "09:30 - 11:00", "title": "AI foundations for risk management", "desc": "Comment l'IA accélère la détection et l'analyse de scénarios.", "type": "session" },
-          { "time": "11:00 - 11:15", "title": "Pause café", "desc": "", "type": "break" },
-          { "time": "11:15 - 13:00", "title": "Risk modeling & mitigation with AI", "desc": "Atelier pratique sur matrices de risques et plans de mitigation.", "type": "session" },
-          { "time": "13:00 - 14:00", "title": "Déjeuner", "desc": "", "type": "break" },
-          { "time": "14:00 - 15:30", "title": "Executive risk reporting in English", "desc": "Présenter les risques et aligner les décideurs avec clarté.", "type": "session" },
-          { "time": "15:30 - 15:45", "title": "Pause", "desc": "", "type": "break" },
-          { "time": "15:45 - 17:00", "title": "Playbook & clôture", "desc": "Votre kit d'outils IA + plan d'action opérationnel.", "type": "session" }
+          {
+            "time": "09:00 - 09:30",
+            "title": "Accueil & introduction",
+            "desc": "Tour de table et cartographie des enjeux risque.",
+            "type": "session"
+          },
+          {
+            "time": "09:30 - 11:00",
+            "title": "AI foundations for risk management",
+            "desc": "Comment l'IA accélère la détection et l'analyse de scénarios.",
+            "type": "session"
+          },
+          {
+            "time": "11:00 - 11:15",
+            "title": "Pause café",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "11:15 - 13:00",
+            "title": "Risk modeling & mitigation with AI",
+            "desc": "Atelier pratique sur matrices de risques et plans de mitigation.",
+            "type": "session"
+          },
+          {
+            "time": "13:00 - 14:00",
+            "title": "Déjeuner",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "14:00 - 15:30",
+            "title": "Executive risk reporting in English",
+            "desc": "Présenter les risques et aligner les décideurs avec clarté.",
+            "type": "session"
+          },
+          {
+            "time": "15:30 - 15:45",
+            "title": "Pause",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "15:45 - 17:00",
+            "title": "Playbook & clôture",
+            "desc": "Votre kit d'outils IA + plan d'action opérationnel.",
+            "type": "session"
+          }
         ],
         "speaker": {
           "name": "Yassine El Amrani",
@@ -345,16 +519,16 @@ window.SPEAK_CMS = {
         "slug": "public-speaking-event",
         "status": "upcoming",
         "month": "Jan",
-        "day": "23",
+        "day": "16",
         "tag": "Public speak",
         "title": "Public Speaking Event",
         "cardDesc": "Live public speaking experience — voice, presence and real audience impact.",
         "lead": "Un événement live de prise de parole en anglais — pas un workshop, une vraie expérience de scène et d'audience.",
         "promiseIntro": "Prenez la parole devant un vrai public professionnel : présence, authenticité et échanges en anglais.",
-        "dateShort": "Samedi 23 janv. 2027",
-        "dateLong": "Samedi 23 janvier 2027",
+        "dateShort": "Samedi 16 janv. 2027",
+        "dateLong": "Samedi 16 janvier 2027",
         "place": "Nearyo Hotel",
-        "time": "18:30 - 21:30",
+        "time": "2 PM",
         "format": "Public Speaking Event (présentiel)",
         "image": "./images/formats/format-05-networking-events.jpg?v=1",
         "values": [
@@ -364,10 +538,36 @@ window.SPEAK_CMS = {
           "Un networking ciblé et de qualité"
         ],
         "agenda": [
-          { "time": "18:30 - 19:00", "title": "Welcome & check-in", "desc": "Accueil des invités et mise en relation.", "type": "session" },
-          { "time": "19:00 - 20:15", "title": "Live talks & stage moments", "desc": "Prises de parole inspirantes et interventions live en anglais.", "type": "session" },
-          { "time": "20:15 - 20:45", "title": "Open floor & Q&A", "desc": "Réactions du public et échanges ouverts.", "type": "session" },
-          { "time": "20:45 - 21:30", "title": "Networking & closing", "desc": "Discussions libres autour d'un verre.", "type": "session" }
+          {
+            "time": "2 PM - 2:15",
+            "title": "Welcome & check-in",
+            "desc": "",
+            "type": "session"
+          },
+          {
+            "time": "2:15 - 3:15",
+            "title": "Live talks & stage moments",
+            "desc": "",
+            "type": "session"
+          },
+          {
+            "time": "3:15 - 3:30",
+            "title": "Coffee break",
+            "desc": "",
+            "type": "session"
+          },
+          {
+            "time": "3:30 - 4:30",
+            "title": "Live talks & stage moments",
+            "desc": "",
+            "type": "session"
+          },
+          {
+            "time": "4:30 - 5 PM",
+            "title": "Networking & closing",
+            "desc": "",
+            "type": "session"
+          }
         ],
         "speaker": {
           "name": "Speak Hosts",
@@ -449,8 +649,14 @@ window.SPEAK_CMS = {
   },
   "footer": {
     "socialLinks": [
-      { "label": "LinkedIn", "href": "https://www.linkedin.com/company/speak-corporate/" },
-      { "label": "Instagram", "href": "https://www.instagram.com/speak_corporate" }
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/speak-corporate/"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/speak_corporate"
+      }
     ],
     "contactLabel": "Email Us",
     "contactHref": "mailto:Contact@speak.ma?subject=Inquiry%20-%20SPEAK",
