@@ -220,7 +220,7 @@ window.SPEAK_CMS = {
   "events": {
     "sectionTitle": "Events",
     "defaultSlug": "business-english-masterclass",
-    "registrationEmail": "Contact@speak.ma",
+    "registrationEmail": "asma@speakgroup.ma",
     "registrationCc": "asma@speakgroup.ma",
     "items": [
       {
@@ -431,6 +431,73 @@ window.SPEAK_CMS = {
         ]
       },
       {
+        "slug": "public-speaking-event",
+        "status": "upcoming",
+        "month": "Jan",
+        "day": "16",
+        "tag": "Public speak",
+        "title": "Public Speaking Event",
+        "cardDesc": "Live public speaking experience — voice, presence and real audience impact.",
+        "lead": "Un événement live de prise de parole en anglais — pas un workshop, une vraie expérience de scène et d'audience.",
+        "promiseIntro": "Prenez la parole devant un vrai public professionnel : présence, authenticité et échanges en anglais.",
+        "dateShort": "Samedi 16 janv. 2027",
+        "dateLong": "Samedi 16 janvier 2027",
+        "place": "Nearyo Hotel",
+        "time": "2 PM",
+        "format": "Public Speaking Event (présentiel)",
+        "image": "./images/formats/format-05-networking-events.jpg?v=1",
+        "values": [
+          "Une vraie expérience de prise de parole en public",
+          "Format événementiel dynamique (hors workshop)",
+          "Rencontres et conversations en anglais",
+          "Un networking ciblé et de qualité"
+        ],
+        "agenda": [
+          {
+            "time": "2 PM - 2:15",
+            "title": "Welcome & check-in",
+            "desc": "",
+            "type": "session"
+          },
+          {
+            "time": "2:15 - 3:15",
+            "title": "Live talks & stage moments",
+            "desc": "",
+            "type": "session"
+          },
+          {
+            "time": "3:15 - 3:30",
+            "title": "Coffee break",
+            "desc": "",
+            "type": "session"
+          },
+          {
+            "time": "3:30 - 4:30",
+            "title": "Live talks & stage moments",
+            "desc": "",
+            "type": "session"
+          },
+          {
+            "time": "4:30 - 5 PM",
+            "title": "Networking & closing",
+            "desc": "",
+            "type": "session"
+          }
+        ],
+        "speaker": {
+          "name": "Speak Hosts",
+          "role": "Community & Events · Speak",
+          "bio": "L'équipe Speak crée des expériences live où les professionnels prennent la parole et connectent en anglais.",
+          "image": "./images/formats/format-05-networking-events.jpg?v=1"
+        },
+        "audience": [
+          "Professionnels en activité",
+          "Entrepreneurs & dirigeants",
+          "Passionnés de prise de parole en public",
+          "Toute personne souhaitant vivre un événement en anglais"
+        ]
+      },
+      {
         "slug": "risk-management-ai",
         "status": "upcoming",
         "month": "Jan",
@@ -513,73 +580,6 @@ window.SPEAK_CMS = {
           "Project Managers & PMO",
           "Directeurs opérationnels",
           "Cadres en transformation digitale"
-        ]
-      },
-      {
-        "slug": "public-speaking-event",
-        "status": "upcoming",
-        "month": "Jan",
-        "day": "16",
-        "tag": "Public speak",
-        "title": "Public Speaking Event",
-        "cardDesc": "Live public speaking experience — voice, presence and real audience impact.",
-        "lead": "Un événement live de prise de parole en anglais — pas un workshop, une vraie expérience de scène et d'audience.",
-        "promiseIntro": "Prenez la parole devant un vrai public professionnel : présence, authenticité et échanges en anglais.",
-        "dateShort": "Samedi 16 janv. 2027",
-        "dateLong": "Samedi 16 janvier 2027",
-        "place": "Nearyo Hotel",
-        "time": "2 PM",
-        "format": "Public Speaking Event (présentiel)",
-        "image": "./images/formats/format-05-networking-events.jpg?v=1",
-        "values": [
-          "Une vraie expérience de prise de parole en public",
-          "Format événementiel dynamique (hors workshop)",
-          "Rencontres et conversations en anglais",
-          "Un networking ciblé et de qualité"
-        ],
-        "agenda": [
-          {
-            "time": "2 PM - 2:15",
-            "title": "Welcome & check-in",
-            "desc": "",
-            "type": "session"
-          },
-          {
-            "time": "2:15 - 3:15",
-            "title": "Live talks & stage moments",
-            "desc": "",
-            "type": "session"
-          },
-          {
-            "time": "3:15 - 3:30",
-            "title": "Coffee break",
-            "desc": "",
-            "type": "session"
-          },
-          {
-            "time": "3:30 - 4:30",
-            "title": "Live talks & stage moments",
-            "desc": "",
-            "type": "session"
-          },
-          {
-            "time": "4:30 - 5 PM",
-            "title": "Networking & closing",
-            "desc": "",
-            "type": "session"
-          }
-        ],
-        "speaker": {
-          "name": "Speak Hosts",
-          "role": "Community & Events · Speak",
-          "bio": "L'équipe Speak crée des expériences live où les professionnels prennent la parole et connectent en anglais.",
-          "image": "./images/formats/format-05-networking-events.jpg?v=1"
-        },
-        "audience": [
-          "Professionnels en activité",
-          "Entrepreneurs & dirigeants",
-          "Passionnés de prise de parole en public",
-          "Toute personne souhaitant vivre un événement en anglais"
         ]
       }
     ]
