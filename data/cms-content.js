@@ -221,7 +221,7 @@ window.SPEAK_CMS = {
     "sectionTitle": "Events",
     "defaultSlug": "business-english-masterclass",
     "registrationEmail": "asma@speakgroup.ma",
-    "registrationCc": "asma@speakgroup.ma",
+    "registrationCc": "wissal@speakgroup.ma",
     "items": [
       {
         "slug": "business-english-masterclass",
