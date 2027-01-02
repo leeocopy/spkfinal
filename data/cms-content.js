@@ -457,7 +457,7 @@ window.SPEAK_CMS = {
         "place": "Nearyo Hotel",
         "time": "2 PM",
         "format": "Public Speaking Event (In-person)",
-        "image": "./images/uploads/1798903447564-pub-speaking-jan-16.png",
+        "image": "./images/formats/format-04-corporate-seminars.jpg",
         "values": [
           "A real public speaking experience",
           "A dynamic event format",
