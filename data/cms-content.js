@@ -500,7 +500,7 @@ window.SPEAK_CMS = {
           "name": "Speak Hosts",
           "role": "Community & Events · Speak",
           "bio": "The Speak team creates live experiences where professionals speak, connect, and engage in English.",
-          "image": "./images/formats/format-05-networking-events.jpg?v=1"
+          "image": "./images/uploads/1798903654040-intervenant-rm.jpeg"
         },
         "audience": [
           "Working professionals",
