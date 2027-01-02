@@ -357,7 +357,7 @@ window.SPEAK_CMS = {
         "month": "Jan",
         "day": "09",
         "tag": "Workshop",
-        "title": "Public Speaking & Presentation Skills",
+        "title": "Public Speaking & Presentation Workshop",
         "cardDesc": "One-day workshop on stage presence, structure and confident delivery.",
         "lead": "An intensive one-day workshop to structure your presentations, strengthen your presence, and deliver persuasive presentations in English.",
         "promiseIntro": "A one-day workshop to take your presentations from good to memorable - in English.",
