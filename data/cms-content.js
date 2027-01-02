@@ -352,82 +352,94 @@ window.SPEAK_CMS = {
         ]
       },
       {
-        "slug": "public-speaking-workshop",
+        "slug": "risk-management-ai",
         "status": "upcoming",
         "month": "Jan",
         "day": "09",
         "tag": "Workshop",
-        "title": "Public Speaking & Presentation Workshop",
-        "cardDesc": "One-day workshop on stage presence, structure and confident delivery.",
-        "lead": "An intensive one-day workshop to structure your presentations, strengthen your presence, and deliver persuasive presentations in English.",
-        "promiseIntro": "A one-day workshop to take your presentations from good to memorable - in English.",
+        "title": "Risk Management Enhanced by AI",
+        "cardDesc": "One-day workshop on anticipating and managing risk with AI tools.",
+        "lead": "Explore how AI can support risk identification, assessment, and decision-making through practical applications and real-world business scenarios.",
+        "promiseIntro": "A one-day workshop to anticipate risks faster, make better-informed decisions, and communicate your risk assessments with confidence and impact.",
         "dateShort": "Saturday Jan 09, 2027",
         "dateLong": "Saturday Jan 09, 2027",
         "place": "Nearyo Hotel",
         "time": "9 AM - 5 PM",
         "format": "One-day Workshop (In-person)",
-        "image": "./images/formats/format-04-corporate-seminars.jpg?v=1",
+        "image": "./images/formats/format-03-executive-workshops.jpg?v=1",
         "values": [
-          "Guided on-stage presentations",
-          "A clear presentation structure",
-          "Individual feedback on voice and body language",
+          "Real-world applications of AI in risk management",
+          "A practical and collaborative approach",
+          "AI-powered workflows you can apply right away",
           "Meaningful, targeted networking"
         ],
         "agenda": [
           {
-            "time": "09:00 - 09:30",
-            "title": "Accueil & warm-up",
-            "desc": "Ancrage corporel et objectifs de la journée.",
+            "time": "9 AM - 9:30",
+            "title": "Welcome & introduction",
+            "desc": "",
             "type": "session"
           },
           {
-            "time": "09:30 - 11:00",
-            "title": "Presentation architecture",
-            "desc": "Hook, fil conducteur, messages clés et conclusion.",
+            "time": "9:30 - 11:00",
+            "title": "AI foundations for risk management",
+            "desc": "How AI speeds up risk detection and scenario analysis.",
             "type": "session"
           },
           {
             "time": "11:00 - 11:15",
-            "title": "Pause café",
+            "title": "Networking break",
             "desc": "",
             "type": "break"
           },
           {
-            "time": "11:15 - 13:00",
-            "title": "Voice, pace & stage presence",
-            "desc": "Rythme, pauses, regard et gestion du stress.",
+            "time": "11:15 - 1 PM",
+            "title": "AI for risk identification and assessment",
+            "desc": "Live demo and team practice",
             "type": "session"
           },
           {
-            "time": "13:00 - 14:00",
-            "title": "Déjeuner",
+            "time": "1 PM - 2 PM",
+            "title": "Lunch break",
             "desc": "",
             "type": "break"
           },
           {
-            "time": "14:00 - 15:45",
-            "title": "Live presentations",
-            "desc": "Passages pratiques devant le groupe + feedback Speak.",
+            "time": "2 PM - 3:30",
+            "title": "Early warning and resilience",
+            "desc": "Crisis simulation",
             "type": "session"
           },
           {
-            "time": "15:45 - 17:00",
-            "title": "Refinement & Q&A mastery",
-            "desc": "Répondre aux questions difficiles et ancrer ses réflexes.",
+            "time": "3:30 - 3:45",
+            "title": "Networking break",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "3:45 - 4:45 PM",
+            "title": "Risks of AI and governance",
+            "desc": "Board debate",
+            "type": "session"
+          },
+          {
+            "time": "4:45 - 5 PM",
+            "title": "Closing",
+            "desc": "",
             "type": "session"
           }
         ],
         "speaker": {
-          "name": "Lina Cherkaoui",
-          "role": "Public Speaking Coach · Speak",
-          "bio": "Develop your presence, storytelling skills, and confidence when delivering executive presentations.",
-          "image": "./images/formats/format-04-corporate-seminars.jpg?v=1"
+          "name": "Dr. Asma Boujrouf",
+          "role": "Risk Management Expert | PhD in Management Sciences",
+          "bio": "Helping organizations turn risk insights into better decisions. Dr. Boujrouf specializes in risk management and organizational resilience, combining research expertise with practical business applications to help professionals leverage AI in risk assessment and decision-making.",
+          "image": "./images/formats/format-03-executive-workshops.jpg?v=1"
         },
         "audience": [
-          "Executives and managers",
-          "Founders and entrepreneurs",
-          "Consultants and sales leaders",
-          "Professionals who deliver presentations in English"
+          "Risk and Compliance Managers",
+          "Project Managers and PMO Professionals",
+          "Operations Directors",
+          "Digital Transformation Leaders"
         ]
       },
       {
@@ -498,94 +510,121 @@ window.SPEAK_CMS = {
         ]
       },
       {
-        "slug": "risk-management-ai",
+        "slug": "speak-event-6",
         "status": "upcoming",
-        "month": "March",
-        "day": "13",
+        "month": "Jan",
+        "day": "30",
         "tag": "Workshop",
-        "title": "Risk Management Enhanced by AI",
-        "cardDesc": "One-day workshop on anticipating and managing risk with AI tools.",
-        "lead": "Explore how AI can support risk identification, assessment, and decision-making through practical applications and real-world business scenarios.",
-        "promiseIntro": "A one-day workshop to anticipate risks faster, make better-informed decisions, and communicate your risk assessments with confidence and impact.",
-        "dateShort": "Saturday March 13, 2027",
-        "dateLong": "Saturday March 13, 2027",
-        "place": "Nearyo Hotel",
+        "title": "Finance Workshop",
+        "cardDesc": "Short summary shown on the homepage card.",
+        "lead": "Full introduction shown at the top of the event detail page.",
+        "promiseIntro": "What participants will experience during this event.",
+        "dateShort": "Saturday Jan 30, 2027",
+        "dateLong": "Saturday Jan 30, 2027",
+        "place": "Marrakech",
         "time": "9 AM - 5 PM",
-        "format": "One-day Workshop (In-person)",
-        "image": "./images/formats/format-03-executive-workshops.jpg?v=1",
+        "format": "Workshop (In-person)",
+        "image": "./images/formats/format-01-executive-coaching.jpg?v=1",
         "values": [
-          "Real-world applications of AI in risk management",
-          "A practical and collaborative approach",
-          "AI-powered workflows you can apply right away",
-          "Meaningful, targeted networking"
+          "Pratique interactive",
+          "Networking ciblé"
         ],
         "agenda": [
           {
-            "time": "9 AM - 9:30",
-            "title": "Welcome & introduction",
-            "desc": "",
-            "type": "session"
-          },
-          {
-            "time": "9:30 - 11:00",
-            "title": "AI foundations for risk management",
-            "desc": "How AI speeds up risk detection and scenario analysis.",
-            "type": "session"
-          },
-          {
-            "time": "11:00 - 11:15",
-            "title": "Networking break",
-            "desc": "",
-            "type": "break"
-          },
-          {
-            "time": "11:15 - 1 PM",
-            "title": "AI for risk identification and assessment",
-            "desc": "Live demo and team practice",
-            "type": "session"
-          },
-          {
-            "time": "1 PM - 2 PM",
-            "title": "Lunch break",
-            "desc": "",
-            "type": "break"
-          },
-          {
-            "time": "2 PM - 3:30",
-            "title": "Early warning and resilience",
-            "desc": "Crisis simulation",
-            "type": "session"
-          },
-          {
-            "time": "3:30 - 3:45",
-            "title": "Networking break",
-            "desc": "",
-            "type": "break"
-          },
-          {
-            "time": "3:45 - 4:45 PM",
-            "title": "Risks of AI and governance",
-            "desc": "Board debate",
-            "type": "session"
-          },
-          {
-            "time": "4:45 - 5 PM",
-            "title": "Closing",
-            "desc": "",
+            "time": "09:00 - 10:00",
+            "title": "Accueil",
+            "desc": "Introduction et tour de table.",
             "type": "session"
           }
         ],
         "speaker": {
-          "name": "Yassine El Amrani",
-          "role": "Risk & AI Transformation Advisor",
-          "bio": "Supports teams in the practical integration of AI into risk management, performance monitoring, and decision-making.",
-          "image": "./images/formats/format-03-executive-workshops.jpg?v=1"
+          "name": "Speak Team",
+          "role": "Facilitator · Speak",
+          "bio": "",
+          "image": "./images/formats/format-01-executive-coaching.jpg?v=1"
         },
         "audience": [
-          "Risk and Compliance Managers",
-          "Project Managers and PMO Professionals",
-          "Operations Directors",
-          "Digital Transformation Leaders"
+          "Managers & dirigeants",
+          "Entrepreneurs"
+        ]
+      },
+      {
+        "slug": "public-speaking-workshop",
+        "status": "upcoming",
+        "month": "Feb",
+        "day": "06",
+        "tag": "Workshop",
+        "title": "Public Speaking & Presentation Workshop",
+        "cardDesc": "One-day workshop on stage presence, structure and confident delivery.",
+        "lead": "An intensive one-day workshop to structure your presentations, strengthen your presence, and deliver persuasive presentations in English.",
+        "promiseIntro": "A one-day workshop to take your presentations from good to memorable - in English.",
+        "dateShort": "Saturday Feb 06, 2027",
+        "dateLong": "Saturday Feb 06, 2027",
+        "place": "Nearyo Hotel",
+        "time": "9 AM - 5 PM",
+        "format": "One-day Workshop (In-person)",
+        "image": "./images/formats/format-04-corporate-seminars.jpg?v=1",
+        "values": [
+          "Guided on-stage presentations",
+          "A clear presentation structure",
+          "Individual feedback on voice and body language",
+          "Meaningful, targeted networking"
+        ],
+        "agenda": [
+          {
+            "time": "09:00 - 09:30",
+            "title": "Accueil & warm-up",
+            "desc": "Ancrage corporel et objectifs de la journée.",
+            "type": "session"
+          },
+          {
+            "time": "09:30 - 11:00",
+            "title": "Presentation architecture",
+            "desc": "Hook, fil conducteur, messages clés et conclusion.",
+            "type": "session"
+          },
+          {
+            "time": "11:00 - 11:15",
+            "title": "Pause café",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "11:15 - 13:00",
+            "title": "Voice, pace & stage presence",
+            "desc": "Rythme, pauses, regard et gestion du stress.",
+            "type": "session"
+          },
+          {
+            "time": "13:00 - 14:00",
+            "title": "Déjeuner",
+            "desc": "",
+            "type": "break"
+          },
+          {
+            "time": "14:00 - 15:45",
+            "title": "Live presentations",
+            "desc": "Passages pratiques devant le groupe + feedback Speak.",
+            "type": "session"
+          },
+          {
+            "time": "15:45 - 17:00",
+            "title": "Refinement & Q&A mastery",
+            "desc": "Répondre aux questions difficiles et ancrer ses réflexes.",
+            "type": "session"
+          }
+        ],
+        "speaker": {
+          "name": "Lina Cherkaoui",
+          "role": "Public Speaking Coach · Speak",
+          "bio": "Develop your presence, storytelling skills, and confidence when delivering executive presentations.",
+          "image": "./images/formats/format-04-corporate-seminars.jpg?v=1"
+        },
+        "audience": [
+          "Executives and managers",
+          "Founders and entrepreneurs",
+          "Consultants and sales leaders",
+          "Professionals who deliver presentations in English"
         ]
       }
     ]
