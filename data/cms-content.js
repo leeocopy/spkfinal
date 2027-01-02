@@ -698,7 +698,7 @@ window.SPEAK_CMS = {
       }
     ],
     "contactLabel": "Email Us",
-    "contactHref": "mailto:Contact@speak.ma?subject=Inquiry%20-%20SPEAK",
+    "contactHref": "mailto:asma@speakgroup.ma?subject=Inquiry%20-%20SPEAK",
     "copyright": "©2026 SPEAK. All rights reserved.",
     "tagline": "Marrakech · Corporate English Experiences",
     "wordmark": "Speak"
