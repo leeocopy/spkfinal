@@ -525,10 +525,7 @@ window.SPEAK_CMS = {
         "time": "9 AM - 5 PM",
         "format": "Workshop (In-person)",
         "image": "./images/formats/format-01-executive-coaching.jpg?v=1",
-        "values": [
-          "Pratique interactive",
-          "Networking ciblé"
-        ],
+        "values": [],
         "agenda": [
           {
             "time": "09:00 - 10:00",
@@ -543,10 +540,7 @@ window.SPEAK_CMS = {
           "bio": "",
           "image": "./images/formats/format-01-executive-coaching.jpg?v=1"
         },
-        "audience": [
-          "Managers & dirigeants",
-          "Entrepreneurs"
-        ]
+        "audience": []
       },
       {
         "slug": "public-speaking-workshop",
@@ -572,45 +566,45 @@ window.SPEAK_CMS = {
         ],
         "agenda": [
           {
-            "time": "09:00 - 09:30",
+            "time": "9 AM - 9:30",
             "title": "Accueil & warm-up",
-            "desc": "Ancrage corporel et objectifs de la journée.",
+            "desc": "Body awareness and the day's objectives.",
             "type": "session"
           },
           {
-            "time": "09:30 - 11:00",
-            "title": "Presentation architecture",
-            "desc": "Hook, fil conducteur, messages clés et conclusion.",
+            "time": "9:30 - 11:00",
+            "title": "Presentation structure",
+            "desc": "Opening hook, central narrative, key messages, and conclusion.",
             "type": "session"
           },
           {
             "time": "11:00 - 11:15",
-            "title": "Pause café",
+            "title": "Coffee break",
             "desc": "",
             "type": "break"
           },
           {
-            "time": "11:15 - 13:00",
+            "time": "11:15 - 1 PM",
             "title": "Voice, pace & stage presence",
-            "desc": "Rythme, pauses, regard et gestion du stress.",
+            "desc": "Pacing, pauses, eye contact, and stress management.",
             "type": "session"
           },
           {
-            "time": "13:00 - 14:00",
-            "title": "Déjeuner",
+            "time": "1 PM - 2 PM",
+            "title": "Lunch",
             "desc": "",
             "type": "break"
           },
           {
-            "time": "14:00 - 15:45",
+            "time": "2 PM - 3:45",
             "title": "Live presentations",
-            "desc": "Passages pratiques devant le groupe + feedback Speak.",
+            "desc": "Practical presentations in front of the group, followed by personalized feedback from Speak.",
             "type": "session"
           },
           {
-            "time": "15:45 - 17:00",
-            "title": "Refinement & Q&A mastery",
-            "desc": "Répondre aux questions difficiles et ancrer ses réflexes.",
+            "time": "3:45 - 17:00",
+            "title": "Q&A and closing",
+            "desc": "Feedback and closing",
             "type": "session"
           }
         ],
